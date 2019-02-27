@@ -52,5 +52,5 @@ Jpsonic creates an index using the normalized character string of "sort" instead
 
 For languages ​​that use the acute accent or accent phrase symbols, depending on the setting, there is a possibility that good results can be obtained for languages ​​other than Japanese.
 
-(Formal verification has not been done)
+(Formal verification has not been done. It will also depend on the accuracy of the CDDB data of each country.)
 
