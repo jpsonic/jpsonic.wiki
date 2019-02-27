@@ -18,6 +18,7 @@ You can specify a default value before starting.
 
 The keys that Jpsonic uses at this time are as follows.
 
+ - jpsonic.home
  - jpsonic.defaultMusicFolder
  - jpsonic.defaultPodcastFolder
  - jpsonic.defaultPlaylistFolder
