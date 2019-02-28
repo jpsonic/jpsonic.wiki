@@ -1,3 +1,5 @@
+This is for developers, not for users.
+
 Unlike Airsonic, some libraries are added / updated / scoped in Jpsonic.
 
 These are necessary measures for Jpsonic, and other libraries basically conform to Airsonic.
