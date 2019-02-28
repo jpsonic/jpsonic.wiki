@@ -5,11 +5,11 @@ However, Jpsonic has made some changes in order not to conflict with Airsonic or
 
 Subsonic and Subsonic family servers have default data directories.
 
-Under Windows, it is under the "C:\\" drive.
-Under Linux under "/var".
+Under Windows, it is under the `C:\\` drive.
+Under Linux under `/var`.
 
-In Jpsonic, "c:/jpsonic" is the default data directory in Windows.
-In Linux, "/var/jpsonic" is the default data directory
+In Jpsonic, `c:\\jpsonic` is the default data directory in Windows.
+In Linux, `/var/jpsonic` is the default data directory
 
 ## Default directory
 
