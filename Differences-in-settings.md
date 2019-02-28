@@ -31,14 +31,14 @@ https://github.com/jpsonic/jpsonic/blob/master/install/docker/run.sh
 
 
 
-### 設定 > 一般 > デフォルトの言語
+#### 設定 > 一般 > デフォルトの言語
 
 The default is Japanese.
 
 Please change the setting if necessary.
 
 
-### 設定 > 一般 > 索引の頭文字
+#### 設定 > 一般 > 索引の頭文字
 
 By default, it is setting the Japanese premise index.
 Please change the setting if necessary.
