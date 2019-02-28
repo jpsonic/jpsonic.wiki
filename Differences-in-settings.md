@@ -43,6 +43,8 @@ Please change the setting if necessary.
 By default, it is setting the Japanese premise index.
 Please change the setting if necessary.
 
+![index setting](https://i0.wp.com/tesshu.com/wp/wp-content/uploads/2018/06/init1.gif)
+
 	A B C D E F G H I J K L M N O P Q R S T U V W X-Z(XYZ) あ(アイウエオ) か(カキクケコ) さ(サシスセソ) た(タチツテト) な(ナニヌネノ) は(ハヒフヘホ) ま(マミムメモ) や(ヤユヨ) ら(ラリルレロ) わ(ワヲン)
 
 Originally, the indexes of only English are as follows.
@@ -60,4 +62,6 @@ For languages ​​that use the acute accent or accent phrase symbols, dependin
 The following Japanese articles may be helpful.
 
 [About tags loaded by Jpsonic](https://tesshu.com/jpsonic/about-jpsonic-reading-tag)
+
+![jpsonic tag](https://i0.wp.com/tesshu.com/wp/wp-content/uploads/2019/01/mspc03.png)
 
