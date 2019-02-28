@@ -49,9 +49,15 @@ Originally, the indexes of only English are as follows.
 
 	A B C D E F G H I J K L M N O P Q R S T U V W X–Z(XYZ)
 
+### Jpsonic Index Processing
+
 Jpsonic creates an index using the normalized character string of "sort" instead of "name".
 
 For languages ​​that use the acute accent or accent phrase symbols, depending on the setting, there is a possibility that good results can be obtained for languages ​​other than Japanese.
 
 (Formal verification has not been done. It will also depend on the accuracy of the CDDB data of each country.)
+
+The following Japanese articles may be helpful.
+
+[About tags loaded by Jpsonic](https://tesshu.com/jpsonic/about-jpsonic-reading-tag)
 
