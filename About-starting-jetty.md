@@ -34,8 +34,18 @@ If you want to compile the built-in Jetty version, add the option as follows.
 
 `-Dmaven.test.skip=true` is a test skipping option.
 
+### Assembled Jetty Cloth Background
 
+Tomcat adopted by Airsonic is the de facto standard for Java engineers.
 
+Many engineers are accustomed to Tomcat, so it is a suitable choice as open source.
 
+On the other hand, Airsonic also considers deployment to Jetty for developers.
 
+However, it is not for users.
+Currently, for developers to evaluate profits.
 
+Officially dealing with a large number of containers is painful and the structure becomes complicated.
+It is definitely not a top priority in Airsonic.
+
+Jpsonic treats it as one of interest / concern.
