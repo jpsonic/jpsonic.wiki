@@ -16,3 +16,8 @@ Differences tend to manifest in the following viewpoints and can be said to be c
  - Jetty support
 
 For these, supplementary information is shown on this wiki.
+
+## Other information
+
+Information on Jpsonic in general is available at [https://tesshu.com](https://tesshu.com).
+This is the website of the author of Jpsonic.
