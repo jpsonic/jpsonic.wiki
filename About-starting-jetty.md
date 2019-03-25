@@ -24,7 +24,7 @@ In environments where Maven and JDK 1.8 can be used, compiling is also possible 
 
 After cloning jpsonic's source with git, go to the top directory of jpsonic and enter the following command.
 
-	mvn package -Dmaven.test.skip=true
+	mvn clean package -Dmaven.test.skip=true
 
 In this case, a built-in Tomcat version war is generated in `jpsonic-main/target`.
 
