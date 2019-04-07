@@ -36,6 +36,10 @@ Although icu4j is used for simple character string replacement, it can replace i
 
 [browse](https://github.com/jpsonic/jpsonic/commit/75ec09d716146f3c4bb6ca8efd34ee7824290b23)
 
+##### v101.0.1 or later
+In 101.0.1, the lucene-queryparser has been removed
+[browse](https://github.com/jpsonic/jpsonic/commit/9727d4028241a17e591da34f9148419569b239bb)
+
 ____
 
 ### Jetty related
