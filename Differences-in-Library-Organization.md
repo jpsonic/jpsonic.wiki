@@ -30,9 +30,8 @@ Although icu4j is used for simple character string replacement, it can replace i
 
  - org.apache.lucene : lucene-core 
  - org.apache.lucene : lucene-analyzers-common
- - org.apache.lucene : lucene-queryparser
- - commons-collections : commons-collections
  - org.apache.lucene : lucene-analyzers-kuromoji
+ - commons-collections : commons-collections
 
 [browse](https://github.com/jpsonic/jpsonic/commit/75ec09d716146f3c4bb6ca8efd34ee7824290b23)
 
