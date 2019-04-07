@@ -40,25 +40,4 @@ In 101.0.1, the lucene-queryparser has been removed.
 
 [browse](https://github.com/jpsonic/jpsonic/commit/9727d4028241a17e591da34f9148419569b239bb)
 
-____
-
-### Jetty related
-
-At the present moment.
-In the long term, it may be resolved naturally.
-
-#### Avoid Jetty compilation barriers
-
- - org.assertj : assertj-core
-
-[browse](https://github.com/jpsonic/jpsonic/commit/838266578faac27bb33c1af5c06b27b082ad6397)
-
-
-#### Avoid overlapping loading under certain circumstances
-
- - org.springframework.boot : spring-boot-maven-plugin
-
-[browse](https://github.com/jpsonic/jpsonic/commit/51aa0f43cffff076fee901e5408fa2846f7fc2d5)
-____
-
 
