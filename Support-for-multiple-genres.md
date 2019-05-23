@@ -21,11 +21,13 @@ However, **double quotes** can not be analyzed.
 ![image](https://user-images.githubusercontent.com/27724847/57506108-c493eb00-7335-11e9-8da3-cba31e66f149.png)
 
 It is considered as a limitation of web presentation layer filter or JavaScript, but there is no plan to fix it immediately.
+This is expected behavior.
 
 If the unparsable contains a string, it is discarded internally and handled.
 *  Any string including double quotes can be used within the tag of id3.
 *  Even if you scan Genre including double quotation, genre classification is possible.
-*  If you specify the genre including double quotation marks at the time of search, the same operation as "unspecified" is performed (unpredictable malfunction does not occur).
+*  Genre that includes double quotes will be displayed as it is on the screen.
+*  If you specify the genre including double quotation marks at the time of search, the same operation as "unspecified" is performed.
 *  Also, if a search in such a case occurs, a warning will be logged.
 
 ##### A punctuation character other than a semicolon
