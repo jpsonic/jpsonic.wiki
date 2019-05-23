@@ -21,9 +21,12 @@ However, **double quotes** can not be analyzed.
 ![image](https://user-images.githubusercontent.com/27724847/57506108-c493eb00-7335-11e9-8da3-cba31e66f149.png)
 
 It is considered as a limitation of web presentation layer filter or JavaScript, but there is no plan to fix it immediately.
-This is expected behavior.
 
 If the unparsable contains a string, it is discarded internally and handled.
+
+This is expected behavior.
+
+
 *  Any string including double quotes can be used within the tag of id3.
 *  Even if you scan Genre including double quotation, genre classification is possible.
 *  Genre that includes double quotes will be displayed as it is on the screen.
