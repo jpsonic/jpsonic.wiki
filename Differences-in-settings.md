@@ -61,7 +61,7 @@ For languages ​​that use the acute accent or accent phrase symbols, dependin
 
 The following Japanese articles may be helpful.
 
-[About tags loaded by Jpsonic](https://tesshu.com/jpsonic/about-jpsonic-reading-tag)
+[About tags specifications of Jpsonic](https://tesshu.com/jpsonic/jpsonic-tag-specifications)
 
 ![jpsonic tag](https://i0.wp.com/tesshu.com/wp/wp-content/uploads/2019/01/mspc03.png)
 
