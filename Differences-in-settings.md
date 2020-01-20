@@ -11,7 +11,9 @@ Under Linux under `/var`.
 In Jpsonic, `c:\\jpsonic` is the default data directory in Windows.
 In Linux, `/var/jpsonic` is the default data directory
 
-## Default directory
+## Before starting
+
+#### Default directory
 
 For the Music folder, podcast folder, and playlist folder, default values ​​are determined for each OS.
 You can specify a default value before starting.
@@ -26,6 +28,30 @@ The keys that Jpsonic uses at this time are as follows.
 Usage examples will be seen below.
 
 https://github.com/jpsonic/jpsonic/blob/master/install/docker/run.sh
+
+#### DLNA startup port option
+
+The startup port of UPnP server can be changed by UPNP_PORT (javaopt:-DUPNP_PORT).
+
+Airsonic has assigned a default UPnP port to 4041 .
+
+Jpsonic performs automatic assignment like a Subsonic.
+Also, the port can be specified in the boot option, just like Airsonic.
+
+#### scaning automatically at the first startup
+
+It is possible to specify whether to scan automatically by jpsonic.scan.onboot (javaopt:-Djpsonic.scan.onboot).
+Default is false.
+
+For legacy servers, whether to scan at first boot depends on the release version.
+
+Jpsonic defaults to OFF and can select,  for the following reasons.
+
+ - No scan required at startup. On the other hand, processing is the most expensive and time consuming and Uncancelable. It is desirable for the user to do this voluntarily.
+ - Especially when deploying Docker files, it is desirable that the behavior at the first startup can be selected as an option.
+ - A problem that the scan speed slows down on a specific external DB connection has been reported at Airsonic and has not been resolved.
+
+
 
 ## After starting
 
