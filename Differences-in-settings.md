@@ -38,7 +38,7 @@ Airsonic has assigned a default UPnP port to 4041 .
 Jpsonic performs automatic assignment like a Subsonic.
 Also, the port can be specified in the boot option, just like Airsonic.
 
-#### scaning automatically at the first startup
+#### Scaning automatically at the first startup
 
 It is possible to specify whether to scan automatically by jpsonic.scan.onboot (javaopt:-Djpsonic.scan.onboot).
 Default is false.
