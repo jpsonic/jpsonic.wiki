@@ -15,10 +15,6 @@ In consideration of license and portability, kuromoji is the best for present Ja
 
 When using kuromoji with lucene, lucene needs at least 4.0 or more and should be newer.
 
-Although icu4j is used for simple character string replacement, it can replace it with its own code or reduce the distribution size by data trimming.
-
-(Of course it will not be possible to support multi-language with that method.)
-
 #### Necessary for processing Japanese metadata
 
  - com.ibm.icu : icu4j 
