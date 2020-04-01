@@ -12,12 +12,6 @@ Please fix the file name after downloading when incorporating in the environment
 
 It can be used alone as a standalone or can be incorporated in Docker.
 
-### It's an evaluation version!
-
-Since the built-in Jetty version is an evaluation version, a warning is displayed at startup.
-
-![jetty-log](https://tesshu.com/wp/wp-content/uploads/2019/02/jetty-start.svg)
-
 ### When you want to compile
 
 In environments where Maven and JDK 1.8 can be used, compiling is also possible easily.
