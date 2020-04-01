@@ -2,17 +2,7 @@ About starting jetty
 
 Currently, Jetonic of embedded Jetty version is distributed.
 
-### Use of built-in Jetty version
-
-There is no difference in handling after deployment in the built-in Jetty version and embedded Tomcat version.
-
-The file name at the time of downloading is changed for convenience of distribution.
-
-Please fix the file name after downloading when incorporating in the environment so far.
-
-It can be used alone as a standalone or can be incorporated in Docker.
-
-### When you want to compile
+### When you want to compile with built-in Jetty
 
 In environments where Maven and JDK 1.8 can be used, compiling is also possible easily.
 
