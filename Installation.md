@@ -138,4 +138,19 @@ While editing
 
 # Automatic update settings
 
-While editing
+[Watchtower](https://containrrr.dev/watchtower/) can be used to easily schedule automatic updates of your Docker images. Jpsonic may release patches for library updates, urgent issues, and issues pointed out by users after the release. In particular, library updates are cumulatively released at a certain frequency, so if you leave it to automatic updates, you will be able to save time and effort. Linux-side components included in Docker will also be modernized when patches are released.
+
+
+Get **docker-compose.watchtower.yml**.
+
+```
+wget https://raw.githubusercontent.com/tesshucom/jpsonic/master/install/docker/docker-compose.watchtower.yml
+vi production.synology.yml
+```
+
+Check the TIME_ZONE, also the Cron schedule (by default the check will be done at 1:00 AM every day). After rewriting the settings, just run the following command.
+
+```docker-compose -f production.synology.yml up -d```
+
+
+
