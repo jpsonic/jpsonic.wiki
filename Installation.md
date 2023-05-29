@@ -128,5 +128,14 @@ After rewriting the settings, just run the following command.
 
 ```docker-compose -f production.synology.yml up -d```
 
+## After starting
 
+While editing
 
+## Precautions when stopping
+
+While editing
+
+## Automatic update settings
+
+While editing
