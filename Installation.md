@@ -95,9 +95,9 @@ sudo synopkgctl start Docker
 
 </details>
 
-## Get production.synology.yml and edit it
+## Get production.synology.yml
 
-We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. This is a configuration file that assumes a standard Synology DS220+ configuration, but only the directory structure is aligned with Synology. Diversion to general Linux is possible.
+We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. This is a configuration file that assumes a standard Synology DS220+ configuration, but only the directory structure is aligned with Synology. Diversion to general Linux is possible. Get it and edit it.
 
 Find the ID of the account to run Jpsonic that you created in the previous section.
 
