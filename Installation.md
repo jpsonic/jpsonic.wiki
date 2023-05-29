@@ -23,7 +23,7 @@ Create jpsonic-data, Music, Podcasts, Playlists, etc.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/c9f3e19f-1cf1-4aa8-8da5-bbe8550c2b87)
 
-## Create new account to run Jpsonic, and set permissions
+## Create new account to run
 
 It is well known that running Tomcat requires the Tomcat user for secure operation. Jpsonic is exactly the same. User can be created in `Control Panel > User & Group`. In this example, a user named jpsonic has been created.
 
