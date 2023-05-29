@@ -41,7 +41,7 @@ Note that permission settings can also be done from `File Station`. jpsonic-data
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/e3467e2c-5ad4-44a9-9ab5-3acb6e0a8e28)
 
-# Jpsonic setup with docker-compose
+# Setup with docker-compose
 
 Now, from here on out, the work will proceed with a simple command line. What to do is almost the same for general Linux. 
 
