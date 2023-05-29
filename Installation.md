@@ -150,7 +150,7 @@ vi production.synology.yml
 
 Check the TIME_ZONE, also the Cron schedule (by default the check will be done at 1:00 AM every day). After rewriting the settings, just run the following command.
 
-```docker-compose -f production.synology.yml up -d```
+```docker-compose -f docker-compose.watchtower.yml up -d```
 
 
 
