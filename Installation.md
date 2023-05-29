@@ -1,6 +1,5 @@
-# Installation
 
-## Setup preparation using DSM
+# Setup preparation using DSM
 
 This section will guide you through the preparations for setup using DiskStation Manager (DSM).
 
@@ -8,13 +7,13 @@ This section will guide you through the preparations for setup using DiskStation
 
 Nothing special is being done, and what should be done in general Linux is the same. Please refer to it by reading it appropriately.
 
-### Install Docker
+## Install Docker
 
 Install Docker from `Package Center`. It's as easy as clicking.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/0385adbd-73dc-4f4e-82ed-f04bef447cba)
 
-### Create a shared directory
+## Create a shared directory
 
 `File station` can create shared directory.
 
@@ -24,7 +23,7 @@ Create jpsonic-data, Music, Podcasts, Playlists, etc.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/c9f3e19f-1cf1-4aa8-8da5-bbe8550c2b87)
 
-### Create new account to run Jpsonic, and set permissions
+## Create new account to run Jpsonic, and set permissions
 
 It is well known that running Tomcat requires the Tomcat user for secure operation. Jpsonic is exactly the same. User can be created in `Control Panel > User & Group`. In this example, a user named jpsonic has been created.
 
@@ -42,7 +41,7 @@ Note that permission settings can also be done from `File Station`. jpsonic-data
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/e3467e2c-5ad4-44a9-9ab5-3acb6e0a8e28)
 
-## Jpsonic setup with docker-compose
+# Jpsonic setup with docker-compose
 
 Now, from here on out, the work will proceed with a simple command line. What to do is almost the same for general Linux. 
 
@@ -96,7 +95,7 @@ sudo synopkgctl start Docker
 
 </details>
 
-#### Get production.synology.yml and edit it
+## Get production.synology.yml and edit it
 
 We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. This is a configuration file that assumes a standard Synology DS220+ configuration, but only the directory structure is aligned with Synology. Diversion to general Linux is possible.
 
@@ -123,7 +122,7 @@ Change some settings. **Be sure to check at least the following!**
  - TIME_ZONE
  - Check if the path of the directory volume that you have already created is correct.
 
-#### Run docker-compose
+## Run docker-compose
 
 After rewriting the settings, just run the following command.
 
