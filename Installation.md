@@ -145,7 +145,7 @@ Get **docker-compose.watchtower.yml**.
 
 ```
 wget https://raw.githubusercontent.com/tesshucom/jpsonic/master/install/docker/docker-compose.watchtower.yml
-vi production.synology.yml
+vi docker-compose.watchtower.yml
 ```
 
 Check the TIME_ZONE, also the Cron schedule (by default the check will be done at 1:00 AM every day). After rewriting the settings, just run the following command.
