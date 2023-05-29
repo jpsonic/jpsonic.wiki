@@ -1,0 +1,133 @@
+# Installation
+
+## Setup preparation using DSM
+
+This section will guide you through the preparations for setup using DiskStation Manager (DSM).
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/8cece785-54ab-4758-9c1c-f87b298e5e45)
+
+Nothing special is being done, and what should be done in general Linux is the same. Please refer to it by reading it appropriately.
+
+### Install Docker
+
+Install Docker from `Package Center`. It's as easy as clicking.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/0385adbd-73dc-4f4e-82ed-f04bef447cba)
+
+### Create a shared directory
+
+`File station` can create shared directory.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/426df45f-a598-496d-80a5-99fc4f1f181f)
+
+Create jpsonic-data, Music, Podcasts, Playlists, etc.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/c9f3e19f-1cf1-4aa8-8da5-bbe8550c2b87)
+
+### Create new account to run Jpsonic, and set permissions
+
+It is well known that running Tomcat requires the Tomcat user for secure operation. Jpsonic is exactly the same. User can be created in `Control Panel > User & Group`. In this example, a user named jpsonic has been created.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/6c81ce97-90fc-4545-b255-998964f8007b)
+
+Click Edit and you will be able to change the permissions of the shared directory. 
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/a4fad2b9-9a19-42b2-a127-934a02aa9851)
+
+📝By setting appropriate permissions, you can easily share from Windows, etc. You will be able to easily import ripped music data.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/fddbca4f-0f5a-4938-b3c7-ee44e71c4e62)
+
+Note that permission settings can also be done from `File Station`. jpsonic-data is the directory where Jpsonic settings and databases are stored. It wouldn't make much sense to expose it to other users
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/e3467e2c-5ad4-44a9-9ab5-3acb6e0a8e28)
+
+## Jpsonic setup with docker-compose
+
+Now, from here on out, the work will proceed with a simple command line. What to do is almost the same for general Linux. 
+
+One caveat is that DSM runs Docker with root privileges. If you don't want to use root privileges every time you use Docker, it's a good idea to create an administrative group like this:
+
+<details>
+
+<summary>📝Allow specific users to use Docker commands</summary>
+
+What you do is the same as common Linux, but the commands used will be specific to Synology's OS.
+
+Add group.
+
+```
+sudo synogroup --add docker
+
+$ Password:
+Group Name: [docker]
+Group Type: [AUTH_LOCAL]
+Group ID:   [65537]
+Group Members:
+```
+
+Add YourUserName to Group.
+
+```
+sudo synogroup --memberadd docker YourUserName
+
+$ Group Name: [docker]
+Group Type: [AUTH_LOCAL]
+Group ID:   [65537]
+Group Members:
+0:[YourUserName]
+```
+
+Change docker.sock permissions.
+
+```
+sudo chown root:docker /var/run/docker.sock
+ll /var/run/docker.sock
+
+$ srw-rw---- 1 root docker 0 Apr 30 12:13 /var/run/docker.sock
+```
+
+Reconnect, and restart Docker.
+
+```
+sudo synopkgctl stop Docker
+sudo synopkgctl start Docker
+```
+
+</details>
+
+#### Get production.synology.yml and edit it
+
+We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. This is a configuration file that assumes a standard Synology DS220+ configuration, but only the directory structure is aligned with Synology. Diversion to general Linux is possible.
+
+Find the ID of the account to run Jpsonic that you created in the previous section.
+
+```
+$ id jpsonic
+uid=1027(jpsonic) gid=100(users) groups=100(users)
+```
+
+It looks like uid=1027, gid=100.
+
+Get production.synology.yml.
+
+```
+wget ?????/production.synology.yml
+vi production.synology.yml
+```
+
+Change some settings. **Be sure to check at least the following!**
+
+ - USER_ID
+ - GROUP_ID
+ - TIME_ZONE
+ - Check if the path of the directory volume that you have already created is correct.
+
+#### Run docker-compose
+
+After rewriting the settings, just run the following command.
+
+```docker-compose -f production.synology.yml up -d```
+
+
+
