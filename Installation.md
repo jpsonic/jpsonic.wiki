@@ -136,6 +136,6 @@ While editing
 
 While editing
 
-## Automatic update settings
+# Automatic update settings
 
 While editing
