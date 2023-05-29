@@ -108,10 +108,10 @@ uid=1027(jpsonic) gid=100(users) groups=100(users)
 
 It looks like uid=1027, gid=100.
 
-Get production.synology.yml.
+Get **production.synology.yml**.
 
 ```
-wget ?????/production.synology.yml
+wget https://raw.githubusercontent.com/tesshucom/jpsonic/master/install/docker/production.synology.yml
 vi production.synology.yml
 ```
 
