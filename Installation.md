@@ -111,7 +111,7 @@ sudo synopkgctl start Docker
 We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. Diversion to general Linux is possible. Get it and edit it.
 
 ```
-wget https://raw.githubusercontent.com/tesshucom/jpsonic/master/install/docker/production.synology.yml
+wget https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml
 vi production.synology.yml
 ```
 
@@ -182,7 +182,7 @@ Jpsonic's Docker image supports graceful shutdown and exit codes will be properl
 Get **docker-compose.watchtower.yml**.
 
 ```
-wget https://raw.githubusercontent.com/tesshucom/jpsonic/master/install/docker/docker-compose.watchtower.yml
+wget https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/docker-compose.watchtower.yml
 vi docker-compose.watchtower.yml
 ```
 
