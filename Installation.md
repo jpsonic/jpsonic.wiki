@@ -43,9 +43,9 @@ Note that permission settings can also be done from `File Station`. jpsonic-data
 
 # Setup with docker-compose
 
-Now, from here on out, the work will proceed with a simple command line. What to do is almost the same for general Linux. 
+This section will guide you through how to configure Jpsonic container using Docker commands. These steps have been tested on Synology DSM, but the steps are the same for common Linux. Just pay attention to the directory structure.
 
-One caveat is that DSM runs Docker with root privileges. If you don't want to use root privileges every time you use Docker, it's a good idea to create an administrative group like this:
+A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root privileges every time you use Docker, we recommend creating an administrative group like this:
 
 <details>
 
@@ -97,7 +97,7 @@ sudo synopkgctl start Docker
 
 ## Get production.synology.yml
 
-We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. This is a configuration file that assumes a standard Synology DS220+ configuration, but only the directory structure is aligned with Synology. Diversion to general Linux is possible. Get it and edit it.
+We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. Diversion to general Linux is possible. Get it and edit it.
 
 Find the ID of the account to run Jpsonic that you created in the previous section.
 
