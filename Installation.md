@@ -110,17 +110,6 @@ sudo synopkgctl start Docker
 
 We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. Diversion to general Linux is possible. Get it and edit it.
 
-Find the ID of the account to run Jpsonic that you created in the previous section.
-
-```
-$ id jpsonic
-uid=1027(jpsonic) gid=100(users) groups=100(users)
-```
-
-It looks like uid=1027, gid=100.
-
-Get **production.synology.yml**.
-
 ```
 wget https://raw.githubusercontent.com/tesshucom/jpsonic/master/install/docker/production.synology.yml
 vi production.synology.yml
@@ -132,6 +121,16 @@ Change some settings. **Be sure to check at least the following!**
  - GROUP_ID
  - TIME_ZONE
  - Check if the path of the directory volume that you have already created is correct.
+
+Find the ID of the account to run Jpsonic that you created in the previous section.
+
+```
+$ id jpsonic
+uid=1027(jpsonic) gid=100(users) groups=100(users)
+```
+
+It looks like uid=1027, gid=100.
+
 
 ## Run docker-compose
 
