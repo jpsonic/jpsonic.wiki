@@ -155,7 +155,7 @@ UPnP settings can be found in `Settings > UPnP`. Specify an accessible address w
 
 `http://<yourNasIP>:4040`
 
-![image](https://github.com/jpsonic/jpsonic/assets/27724847/6a9bfceb-50db-4872-91d1-34cf545f568a)
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/554cbe0a-ea81-402d-95bf-4523a37fb9d2)
 
 UPnP is a protocol intended for use within a limited segment of a LAN. Do not enable it above the router.
 
