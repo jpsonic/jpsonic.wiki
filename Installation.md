@@ -19,7 +19,6 @@ This section will guide you through the preparations for setup using DiskStation
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/8cece785-54ab-4758-9c1c-f87b298e5e45)
 
-Nothing special is being done, and what should be done in general Linux is the same. Please refer to it by reading it appropriately.
 
 ## Install Docker
 
