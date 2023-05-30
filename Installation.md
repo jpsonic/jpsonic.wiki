@@ -164,11 +164,3 @@ Check the TIME_ZONE, also the Cron schedule (by default the check will be done a
 
 ```docker-compose -f docker-compose.watchtower.yml up -d```
 
-
-
-Distribution	Thanks!	Links
-TrueNAS	ryoh	zenn.dev
-CentOS7	[centossrv.com](http://centossrv.com/)	[centossrv.com](http://centossrv.com/)
-CentOS8	[cameserver.com](http://cameserver.com/)	[cameserver.com](http://cameserver.com/)
-CentOS8	@qyen	[qiita.com](http://qiita.com/)
-AlmaLinux8,AlmaLinux9	[centossrv.com](http://centossrv.com/)	[cameserver.com](http://cameserver.com/)
