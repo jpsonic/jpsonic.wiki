@@ -142,7 +142,18 @@ After rewriting the settings, just run the following command.
 
 ## After starting
 
-While editing
+The database will be constructed at the first startup, so please wait for a while. If you haven't changed the port setting in production.synology.yml, you can access it at the following address.
+
+`http://<yourNasIP>:4040/`
+
+The user name and password immediately after installation is `admin`. Remember to change your password after logging in.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/552afcc3-e72a-4cd0-8630-e522f941339e)
+
+
+
+
+
 
 ## Precautions when stopping
 
