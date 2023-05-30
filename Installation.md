@@ -151,9 +151,15 @@ The user name and password immediately after installation is `admin`. Remember t
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/552afcc3-e72a-4cd0-8630-e522f941339e)
 
 
+Well, if you use NAS, UPnP will be very convenient. Unlike Subsonic and Airsonic, JPsonic's UPnP supports browsing various tree nodes such as indexes. BubbleUPnP and Hi-Fi Cast outperform all Subsonic apps when it comes to browsing and searching usability, playing ability, and device connectivity.
 
+UPnP settings can be found in `Settings > UPnP`. Specify an accessible address within the LAN for the LAN Server address. You are probably using it when logging in.
 
+`http://<yourNasIP>:4040/`
 
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/6a9bfceb-50db-4872-91d1-34cf545f568a)
+
+UPnP is a protocol intended for use within a limited segment of a LAN. Do not enable it above the router.
 
 ## Precautions when stopping
 
