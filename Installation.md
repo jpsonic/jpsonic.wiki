@@ -161,7 +161,18 @@ UPnP is a protocol intended for use within a limited segment of a LAN. Do not en
 
 ## Precautions when stopping
 
-While editing
+DSM help says something like this :
+
+> Synology has developed an optimized Docker management GUI for users to create and manage containers in DSM. You may find step-by-step instructions in the relevant pages.
+
+This is a good place to stop or restart Jpsonic. 
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/2a900f20-e15b-4d70-b861-58ea19758f4c)
+
+Jpsonic's Docker image supports graceful shutdown and exit codes will be properly notified to the platform. A warning will appear in "Notifications" if an unwanted shutdown occurs.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/61d72b84-7fea-4f95-964e-adcf714c54f1)
+
 
 # Automatic update settings
 
@@ -178,4 +189,3 @@ vi docker-compose.watchtower.yml
 Check the TIME_ZONE, also the Cron schedule (by default the check will be done at 1:00 AM every day). After rewriting the settings, just run the following command.
 
 ```docker-compose -f docker-compose.watchtower.yml up -d```
-
