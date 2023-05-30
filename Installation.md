@@ -142,7 +142,7 @@ After rewriting the settings, just run the following command.
 
 The database will be constructed at the first startup, so please wait for a while. If you haven't changed the port setting in production.synology.yml, you can access it at the following address.
 
-`http://<yourNasIP>:4040/`
+`http://<yourNasIP>:4040`
 
 The user name and password immediately after installation is `admin`. Remember to change your password after logging in.
 
@@ -153,7 +153,7 @@ Well, if you use NAS, UPnP will be very convenient. Unlike Subsonic and Airsonic
 
 UPnP settings can be found in `Settings > UPnP`. Specify an accessible address within the LAN for the LAN Server address. You are probably using it when logging in.
 
-`http://<yourNasIP>:4040/`
+`http://<yourNasIP>:4040`
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/6a9bfceb-50db-4872-91d1-34cf545f568a)
 
