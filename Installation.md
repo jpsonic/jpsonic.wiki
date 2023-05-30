@@ -1,4 +1,18 @@
 
+# Overview
+
+This document describes how to run Jpsonic on a Docker container and how to set automatic updates. Of course, like Subsonic and Airsonic, Jpsonic can be run standalone without Docker or deployed to Tomcat. There are also people who have introduced examples on various distributions. Thank you!
+
+Distribution | 😍Thanks!😂 | Links
+-- | -- | --
+TrueNAS | ryoh | [zenn.dev](https://zenn.dev/ryoh/articles/6bf3a6add0f024)
+CentOS7 | centossrv.com | [centossrv.com](https://centossrv.com/jpsonic.shtml)
+CentOS8 | cameserver.com | [cameserver.com](https://www.cameserver.com/centos/jpsonic%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab/)
+CentOS8 | @qyen | [qiita.com](https://qiita.com/qyen/items/bc53bd7e7597f8caa343)
+AlmaLinux8,AlmaLinux9 | centossrv.com | [centossrv.com](https://centossrv.com/almalinux/jpsonic.shtml)
+
+The steps shown in this document have been tested on Synology DSM. But, the Docker Compose steps are the same for common Linux. The only point to note is the directory structure, and it can be used as an introductory material without any discomfort.
+
 # Setup preparation using DSM
 
 This section will guide you through the preparations for setup using DiskStation Manager (DSM).
@@ -43,9 +57,7 @@ Note that permission settings can also be done from `File Station`. jpsonic-data
 
 # Setup with docker-compose
 
-This section will guide you through how to configure Jpsonic container using Docker commands. These steps have been tested on Synology DSM, but the steps are the same for common Linux. Just pay attention to the directory structure.
-
-A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root privileges every time you use Docker, we recommend creating an administrative group like this:
+This section will guide you through how to configure Jpsonic container using Docker commands. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root privileges every time you use Docker, we recommend creating an administrative group like this:
 
 <details>
 
@@ -154,3 +166,9 @@ Check the TIME_ZONE, also the Cron schedule (by default the check will be done a
 
 
 
+Distribution	Thanks!	Links
+TrueNAS	ryoh	zenn.dev
+CentOS7	[centossrv.com](http://centossrv.com/)	[centossrv.com](http://centossrv.com/)
+CentOS8	[cameserver.com](http://cameserver.com/)	[cameserver.com](http://cameserver.com/)
+CentOS8	@qyen	[qiita.com](http://qiita.com/)
+AlmaLinux8,AlmaLinux9	[centossrv.com](http://centossrv.com/)	[cameserver.com](http://cameserver.com/)
