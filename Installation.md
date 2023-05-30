@@ -57,7 +57,7 @@ Note that permission settings can also be done from `File Station`. jpsonic-data
 
 # Setup with docker-compose
 
-This section will guide you through how to configure Jpsonic container using Docker commands. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root privileges every time you use Docker, we recommend creating an administrative group like this:
+This section will guide you through how to configure Jpsonic container using Docker commands. Make sure that SSH can be used in advance. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root privileges every time you use Docker, we recommend creating an administrative group like this:
 
 <details>
 
