@@ -11,7 +11,7 @@ CentOS8 | cameserver.com | [cameserver.com](https://www.cameserver.com/centos/jp
 CentOS8 | @qyen | [qiita.com](https://qiita.com/qyen/items/bc53bd7e7597f8caa343)
 AlmaLinux8,AlmaLinux9 | centossrv.com | [centossrv.com](https://centossrv.com/almalinux/jpsonic.shtml)
 
-The steps shown in this document have been tested on Synology DSM. But, the Docker Compose steps are the same for common Linux. The only point to note is the directory structure, and it can be used as an introductory material without any discomfort.
+The steps shown in this document have been tested on Synology DSM. But, the Docker Compose steps are the same for common Linux. The only point to note is the directory structure(and the hostname), and it can be used as an introductory material without any discomfort.
 
 # Setup preparation using DSM
 
