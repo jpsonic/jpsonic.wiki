@@ -33,7 +33,7 @@ Practical phrase? The following points were considered.
 
  - When I happened to do this test, I often saw DS220j and DS220+ in the ranking of popular NAS in Japan.
  - The DS220+ seems to have a good balance between practical performance and price as an entry model spec.
- - The total amount of the main unit, 4Tb hard disk, and 8Gb memory is almost the same as the contract fee for 5 years of music subscription. With this spec, you can manage 100,000 5-minute FLAC songs. Most users will be well below this number of songs and will be comfortable with it. You could also use Docker containers other than Jpsonic.
+ - The total cost of the main unit, 4Tb hard disk, and 8Gb memory is almost the same as the contract fee for 5 years of music subscription. With this spec, you can manage 100,000 5-minute FLAC songs. Most users will be well below this number of songs and will be comfortable with it. You could also use Docker containers other than Jpsonic.
 
 Forums often have users with huge libraries. However, these specs seem to be practical enough for most common users.
 
