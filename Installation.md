@@ -17,14 +17,11 @@ The steps shown in this document have been tested on Synology DSM. But, the Dock
 
 This section will guide you through the preparations for setup using DiskStation Manager (DSM).
 
-![image](https://github.com/jpsonic/jpsonic/assets/27724847/8cece785-54ab-4758-9c1c-f87b298e5e45)
-
-
 ## Install Docker
 
-Install Docker from `Package Center`. It's as easy as clicking.
+Install Docker from `Package Center`. It's as easy as clicking. The package name used to be Docker, but since DSM7.2 it is Container Manager.
 
-![image](https://github.com/jpsonic/jpsonic/assets/27724847/0385adbd-73dc-4f4e-82ed-f04bef447cba)
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/eeedd4a0-0efe-476f-a247-9a98d7d5a612)
 
 ## Create a shared directory
 
