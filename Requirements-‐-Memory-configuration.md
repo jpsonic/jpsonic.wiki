@@ -76,7 +76,7 @@ DS220+ was selected based on the following points of view:
 
  - The DS220+ seems to have a good balance between practical performance and price as an entry model spec. The total cost of the main unit, 4Tb hard disk, and 8Gb memory is almost the same as the contract fee for 5 years of music subscription.
  - When using Docker on Synology NAS, you will inevitably choose Plus Series. DS220+ is the most affordable of the Plus Series, and it is also not the latest (a successor has been released). Even if we use the DS220+'s performance to its limits, it will still work with all Synology Plus Series models.
- - DS220+ is a CPU with emphasis on cost performance. If you allocate less memory, the JVM will use Serial GC. If you do not specify GC in the options, G1 GC is used when a certain amount is exceeded. It's roughly between a legacy environment and a high spec environment.
+ - DS220+ is a CPU with emphasis on cost performance. If you do not optionally specify GC, G1 GC will be used if the maximum memory allocated to the JVM is sufficient. It's spec roughly between a legacy environment and a high spec environment.
  - Even including the OS area of DSM, it can manage 100K 5min-FLAC songs with 4Tb HDD. Most users will be well below this number of songs.
    - Although full-scale speed improvements have not been made yet, as of 112.2.3 it is approximately 8 minutes/100K 5min-FLAC songs in initial scan. Reasonable effort. Not bad. 
 
