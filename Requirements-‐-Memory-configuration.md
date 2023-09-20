@@ -46,13 +46,19 @@ Please specify the same value for Xms and Xmx. An example of the shortest Java c
 
 ### Garbage collection selection
 
-If you don't add the GC Option, it will be auto-selected by the JVM. For CPUs J4025 and above, G1 GC would be recommended. Or, in most cases, G1 GC is automatically selected without adding Option.
+If you don't add the GC Option, it will be auto-selected by the JVM. For CPUs J4025 and above, G1 GC would be recommended. Or, in most cases, G1 GC is automatically selected without adding Option. The current JVM default is G1 GC.
 
 `java -Xms512m -Xmx512m -XX:+UseG1GC -XX:MaxGCPauseMillis=500 -jar jpsonic.war`
 
-For lower performance CPUs, Serial GC may be more suitable. Please pay close attention to the CPU load and processing time.
+For CPUs with lower performance than J4025, Serial GC may be more suitable. Please pay close attention to the CPU load and processing time.
 
 `java -Xms512m -Xmx512m -XX:+UseSerialGC -XX:MaxGCPauseMillis=500 -jar jpsonic.war`
+
+
+You can check which GC is being used from the web page.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/91e3659f-474f-40b5-b250-8c5415ed34f4)
+
 
 ### Typical platform examples - Synology Plus Series
 
