@@ -28,10 +28,7 @@ Please consider suppressing Swap due to the characteristics of the app.
 
  - For Linux:
    - Swappiness is recommended to be 10 or less. There will be a huge impact on scan speed. Jpsonic has been tested to operate between 1 and 60.
-   - Or consider using Docker. Swappiness is specified as 1 in production.synology.yml. Protect your precious SSD from frequent swap-outs.
-   - To suppress swap without changing swappiness, specify a very large value for maximum memory. (Although it's not very realistic)
-   - Alternatively, the idea might be to temporarily change the value while doing the initial scan.
-   - If swap is accepted, swappiness of 60 is fine. However, performance may decrease.
+   - Or consider using Docker. Swappiness is specified as 1 in production.synology.yml.
 
 ### Memory configuration
 
