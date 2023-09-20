@@ -1,8 +1,7 @@
 
-
-
 ## Overview
 
+This page describes the environment required for Jpsonic to operate and memory settings. Especially in the case of the initial scan, how fast you can achieve it will depend strongly on your hardware configuration and performance, and its settings. It maintains the same ease of deployment that many Sonic servers maintain. However, if you're looking for more comfortable speeds, keep in mind that there are some tricks to keep in mind.
 
 ### System Requirements
 
