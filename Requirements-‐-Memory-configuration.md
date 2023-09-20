@@ -79,4 +79,5 @@ DS220+ was selected based on the following points of view:
  - DS220+ is a CPU with emphasis on cost performance. (In fact, the maintenance cost of its power consumption can also be kept low.) If you do not optionally specify GC, G1 GC will be used if the maximum memory allocated to the JVM is sufficient. Otherwise it's Serial GC. It's spec roughly between a legacy environment and a high spec environment.
  - Even including the OS area of DSM, it can manage 100K 5min-FLAC songs with 4Tb HDD. Most users will be well below this number of songs.
    - Although full-scale speed improvements have not been made yet, as of 112.2.3 it is approximately 8 minutes/100K 5min-FLAC songs in initial scan. Reasonable effort. Not bad. 
+   - Of course, I'm estimating it a little extra. The average duration of general rock and pop music is often less than 5 minutes. Also, if the format has a higher compression ratio, the number of files that can be accommodated will increase. In reality, even standard memory should be able to withstand up to about 130K. Also, if you increase the memory, you will be able to manage even more songs.
 
