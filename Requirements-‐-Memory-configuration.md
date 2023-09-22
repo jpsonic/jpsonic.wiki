@@ -34,7 +34,7 @@ Please consider suppressing Swap due to the characteristics of the app.
 
 The memory used changes depending on the number of songs. 
 
-![image](https://github.com/jpsonic/jpsonic/assets/27724847/5ff16638-7c2d-45ee-bde4-8fb61c0eb685)
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/fd410e91-2a8e-4848-b7ea-f83efa2731e0)
 
 Please specify the same value for Xms and Xmx. An example of the shortest Java command is as below :
 
