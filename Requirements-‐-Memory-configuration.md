@@ -53,8 +53,7 @@ For CPUs with lower performance than J4025, Serial GC may be more suitable. Plea
 
 You can check which GC is being used from the web page.
 
-![image](https://github.com/jpsonic/jpsonic/assets/27724847/91e3659f-474f-40b5-b250-8c5415ed34f4)
-
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/84bef7de-770a-4e6a-bfa4-106dab1720f2)
 
 ### Typical platform examples - Synology Plus Series
 
