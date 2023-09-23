@@ -24,7 +24,7 @@ Jpsonic was developed so as not to raise the requirements too much compared to l
 
 #### Important Note
 
-Please consider suppressing Swap due to the characteristics of the app.
+Please consider suppressing Swap due to the characteristics of the app. Jpsonic's memory sizing takes into consideration swap suppression.
 
  - For Linux:
    - Swappiness is recommended to be 10 or less. There will be a huge impact on scan speed. Jpsonic has been tested to operate between 1 and 60.
