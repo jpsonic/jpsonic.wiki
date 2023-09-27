@@ -16,11 +16,16 @@ Jpsonic was developed so as not to raise the requirements too much compared to l
 
 #### Platform, Supported Versions
 
- - For Standalone
+ - 1. For Standalone
    - OS : OS that can run Java
    - Java : Java 17, 18, 19, 20
- - Or an environment where the latest Docker can be used
-   - [production.synology.yml](https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml)
+ - 2. When using Application Server
+   - Satisfies condition 1, and ... One of the following:
+     - Tomcat : 9.x
+     - Jetty : 10.x
+ - 3. When using Docker
+   - You don't have to care about Java,App Server, or fffmpeg versions. The latest will always be provided.
+   - [production.synology.yml](https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml) will be provided. Although it is highly compatible with Synology, it can also be used with regular Linux.
 
 #### Important Note
 
