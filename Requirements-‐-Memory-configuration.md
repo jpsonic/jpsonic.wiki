@@ -45,7 +45,7 @@ Please specify the same value for Xms and Xmx. An example of the shortest Java c
 
 `java -Xms512m -Xmx512m -XX:MaxGCPauseMillis=500 -jar jpsonic.war`
 
-### Garbage collection selection
+### Selection of Garbage collectors
 
 If you don't add the GC Option, it will be auto-selected by the JVM. For CPUs J4025 and above, G1 GC would be recommended. Or, in most cases, G1 GC is automatically selected without adding Option. The current JVM default is G1 GC.
 
