@@ -1,5 +1,7 @@
  * [Home](https://github.com/jpsonic/jpsonic/wiki)
- * [Requirements ‐ Memory configuration](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration)
+ * [Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration)
+   * [System Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#system-requirements)
+   * [Memory configuration](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#memory-configuration)
+   * [Garbage collection selection](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#garbage-collection-selection)
  * [Installation](https://github.com/jpsonic/jpsonic/wiki/Installation)
  * [Package](https://github.com/jpsonic/jpsonic/wiki/Package)
-
