@@ -35,7 +35,7 @@ Please consider suppressing Swap due to the characteristics of the app. Jpsonic'
    - Swappiness is recommended to be 10 or less. There will be a huge impact on scan speed. Jpsonic has been tested to operate between 1 and 60.
    - Or consider using Docker. Swappiness is specified as 1 in production.synology.yml.
 
-### Memory configuration
+### Memory Requirements
 
 The memory used changes depending on the number of songs. 
 
