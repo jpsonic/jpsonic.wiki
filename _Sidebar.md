@@ -4,4 +4,6 @@
    * [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#memory-requirements)
    * [Garbage collector](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#selection-of-garbage-collectors)
  * [Installation](https://github.com/jpsonic/jpsonic/wiki/Installation)
+   * [Standalone](https://github.com/jpsonic/jpsonic/wiki/Installation#standalone)
+   * [With App Server](https://github.com/jpsonic/jpsonic/wiki/Installation#with-app-server)
  * [Package](https://github.com/jpsonic/jpsonic/wiki/Package)
