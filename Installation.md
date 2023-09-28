@@ -1,7 +1,47 @@
 
 # Overview
 
-This document describes how to run Jpsonic on a Docker container and how to set automatic updates. Of course, like Subsonic and Airsonic, Jpsonic can be run standalone without Docker or deployed to Tomcat. There are also people who have introduced examples on various distributions. Thank you!
+This document explains how to run Jpsonic and how to configure automatic updates.
+
+## Installation method variations
+
+There are several ways to deploy Jpsonic in a production environment.
+
+ - Standalone
+ - With Appserver
+ - With Docker
+ - With DSM Task Scheduler
+
+Each method requires slightly different prerequisite knowledge, so the learning curve may be different.
+
+
+  | Standalone | Appserver | Docker | DSM Task Scheduler
+-- | -- | -- | -- | --
+General knowledge of Linux commands | 〇 | 〇 | 〇 | (〇)
+Knowledge of Java Appserver | | 〇 |   |  
+Knowledge of Docker | |   | 〇 | (〇)
+
+Each has pros and cons.
+
+Installation method | Pros | Cons
+-- | -- | --
+Standalone | This is known as the most popular and basic method. You'll find many similar examples of Sonic Server on the web. The deployment size is the smallest because it is only the Jpsonic main body. | The total number of setting items is large. Depending on the distribution, FFmpeg may not be easily available and conpile may be required.
+With Appserver | Deployment is easy if you already have Tomcat or Jetty running. You can override Jpsonic's Thread and Database pooling settings. | Management of the app server itself is required. Knowledge of Java is preferred.
+With Docker | If you are familiar with Linux, this method is the easiest to deploy and remove. Can be used in a wide range of environments regardless of Linux distribution. Tuning using kernel parameters is provided as standard. Automatic updates are easy. | Knowledge of using Docker is required.
+With DSM Task Scheduler | If you haven't seen this before, you may not know it, but it's a tool for pasting a shell into a text area and executing it. If there is enough precedent, it is even possible to use Docker images with Copy & Paste. If you know the standard NAS tools, you can operate Docker without using the console at all. | Only available on Synology NAS.
+
+
+#  Standalone or App server
+
+It is possible to divert the [Airsonic Documentation](https://airsonic.github.io/docs/). There are many different installation methods, and users who choose this installation method often have a certain level of knowledge. Therefore, detailed explanation will be omitted here.
+
+Unlike Airsonic, the shortest command for Jpsonic would be:
+
+`java -Xms512m -Xmx512m -XX:MaxGCPauseMillis=500 -jar jpsonic.war`
+
+The reason for this is that it takes into consideration the requirements of Jpsonic, and the specifications are different from the JVM of Airsonic's era. See [Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration) for further information.
+
+There are also people who have introduced examples on various distributions. Thank you!
 
 Distribution | 😍Thanks!😂 | Links
 -- | -- | --
@@ -11,9 +51,12 @@ CentOS8 | cameserver.com | [cameserver.com](https://www.cameserver.com/centos/jp
 CentOS8 | @qyen | [qiita.com](https://qiita.com/qyen/items/bc53bd7e7597f8caa343)
 AlmaLinux8,AlmaLinux9 | centossrv.com | [centossrv.com](https://centossrv.com/almalinux/jpsonic.shtml)
 
-The steps shown in this document have been tested on Synology DSM. But, the Docker Compose steps are the same for common Linux. The only point to note is the directory structure(and the hostname), and it can be used as an introductory material without any discomfort.
 
 # Setup preparation using DSM
+
+WIP: The following is being edited, now.
+
+The steps shown in this document have been tested on Synology DSM. But, the Docker Compose steps are the same for common Linux. The only point to note is the directory structure(and the hostname), and it can be used as an introductory material without any discomfort.
 
 This section will guide you through the preparations for setup using DiskStation Manager (DSM).
 
