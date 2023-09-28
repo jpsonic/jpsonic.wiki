@@ -1,45 +1,35 @@
 
 # Overview
 
-This document explains how to run Jpsonic and how to configure automatic updates.
+This document explains how to run Jpsonic and how to configure automatic updates. The goal is to install the latest Jpsonic on a PC, NAS, VPS, etc. environment and reach the login screen.
 
-## Installation method variations
+There are several ways to deploy Jpsonic in a production environment. Each method requires slightly different prerequisite knowledge, so the learning curve may be different. If possible, basic knowledge of Linux and Docker is preferred. 
 
-There are several ways to deploy Jpsonic in a production environment.
-
- - Standalone
- - With Appserver
- - With Docker
- - With DSM Task Scheduler
-
-Each method requires slightly different prerequisite knowledge, so the learning curve may be different.
-
-
-  | Standalone | Appserver | Docker | DSM Task Scheduler
--- | -- | -- | -- | --
-General knowledge of Linux commands | 〇 | 〇 | 〇 | (〇)
-Knowledge of Java Appserver | | 〇 |   |  
-Knowledge of Docker | |   | 〇 | (〇)
+Install methosa / Know of ... | Linux commands | Java App Server | Docker
+-- | -- | -- | --
+Standalone | Required |   |  
+With App Server | Required | Required |  
+With Docker | Required |   | Required
+With DSM Task Scheduler | (Required) |   | (Required)
 
 Each has pros and cons.
 
 Installation method | Pros | Cons
 -- | -- | --
-Standalone | This is known as the most popular and basic method. You'll find many similar examples of Sonic Server on the web. The deployment size is the smallest because it is only the Jpsonic main body. | The total number of setting items is large. Depending on the distribution, FFmpeg may not be easily available and conpile may be required.
-With Appserver | Deployment is easy if you already have Tomcat or Jetty running. You can override Jpsonic's Thread and Database pooling settings. | Management of the app server itself is required. Knowledge of Java is preferred.
-With Docker | If you are familiar with Linux, this method is the easiest to deploy and remove. Can be used in a wide range of environments regardless of Linux distribution. Tuning using kernel parameters is provided as standard. Automatic updates are easy. | Knowledge of using Docker is required.
-With DSM Task Scheduler | If you haven't seen this before, you may not know it, but it's a tool for pasting a shell into a text area and executing it. If there is enough precedent, it is even possible to use Docker images with Copy & Paste. If you know the standard NAS tools, you can operate Docker without using the console at all. | Only available on Synology NAS.
+Standalone | This is known as the most popular and basic method. You'll find many similar examples of Sonic Server on the web. The deployment size is the smallest. If you have used Subsonic or Airsonic, your reach will be faster. | The procedure depends on the platform. For example, on platforms where FFmpeg binaries are not easily available, FFmpeg must be compiled.
+With Appserver | Deployment is easy if you already have Tomcat or Jetty running. You can override Jpsonic's Thread and Database pooling settings. | Management of the app server itself is required. Know of Java is preferred.
+With Docker | If you are familiar with Linux, this method is the easiest. Can be used in a wide range of environments regardless of Linux distribution. Tuning using kernel parameters is provided as standard, and the environment reproducibility is high. It's also easy to set up an automatic update schedule. | Elementary know of using Docker is required. Also, compared to Jpsonic's war file, the download size of that Docker image will be about twice as much.
+With DSM Task Scheduler | With enough precedent, you may be able to paste commands to use Docker images. If you know the Synology NAS tools, you can operate Docker without using the console at all. Depending on the user, entry barriers may be lower. | Only available on Synology NAS.
 
 
-#  Standalone or App server
+#  Standalone
 
-It is possible to divert the [Airsonic Documentation](https://airsonic.github.io/docs/). There are many different methods, and users who choose this installation method often have a certain level of knowledge. Therefore, detailed explanation will be omitted here.
-
-Unlike Airsonic, the shortest command for Jpsonic would be:
+It is possible to divert the [Airsonic Documentation](https://airsonic.github.io/docs/). There are many different methods, and users who choose this installation method often have a certain level of knowledge. Therefore, detailed explanation will be omitted here. Unlike Airsonic, the shortest command for Jpsonic would be:
 
 `java -Xms512m -Xmx512m -XX:MaxGCPauseMillis=500 -jar jpsonic.war`
 
-The reason for this is that it takes into consideration the requirements of Jpsonic, and the specifications are different from the JVM of Airsonic's era. See [Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration) for further information.
+This is because modern JVM specifications are different from the Airsonic era. See [Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration) for further information.
+
 
 There are also people who have introduced examples on various distributions. Thank you!
 
@@ -50,6 +40,18 @@ CentOS7 | centossrv.com | [centossrv.com](https://centossrv.com/jpsonic.shtml)
 CentOS8 | cameserver.com | [cameserver.com](https://www.cameserver.com/centos/jpsonic%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab/)
 CentOS8 | @qyen | [qiita.com](https://qiita.com/qyen/items/bc53bd7e7597f8caa343)
 AlmaLinux8,AlmaLinux9 | centossrv.com | [centossrv.com](https://centossrv.com/almalinux/jpsonic.shtml)
+
+# With App Server
+
+
+There are many different methods, and users who choose this installation method often have a certain level of knowledge. Therefore, detailed explanation will be omitted here.
+
+If you start Jpsonic as Standalone, the embedded Jetty will be used as App Server(Same as Subsonic, but latest). When deploying jpsonic.war to App Server, both Tomcat and Jetty can be used. See [System Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#system-requirements) for further information.
+
+If you want to use JNDI, you will choose this installation method. Jpsonic provides Resource Settings Helper to assist with JNDI settings. If you research on the web regarding JNDI connectivity for Subsonic/Airsonic, the information may be outdated. Jpsonic has added a simple Help page to its web pages to reduce the burden of document maintenance. It is best to refer to the settings page after logging in.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/b0b8b835-fd8e-4777-add2-d243de972d90)
+
 
 
 # Setup preparation using DSM
