@@ -33,7 +33,7 @@ With DSM Task Scheduler | If you haven't seen this before, you may not know it, 
 
 #  Standalone or App server
 
-It is possible to divert the [Airsonic Documentation](https://airsonic.github.io/docs/). There are many different installation methods, and users who choose this installation method often have a certain level of knowledge. Therefore, detailed explanation will be omitted here.
+It is possible to divert the [Airsonic Documentation](https://airsonic.github.io/docs/). There are many different methods, and users who choose this installation method often have a certain level of knowledge. Therefore, detailed explanation will be omitted here.
 
 Unlike Airsonic, the shortest command for Jpsonic would be:
 
