@@ -202,7 +202,7 @@ WIP
 
 The database will be constructed at the first startup, so please wait for a while. If you haven't changed the port setting in production.synology.yml, you can access it at the following address.
 
-`http://<yourNasIP>:4040`
+`http://<YourHostIP>:4040`
 
 The user name and password immediately after installation is `admin`. Remember to change your password after logging in.
 
@@ -213,7 +213,7 @@ Well, if you use NAS, UPnP will be very convenient. Unlike Subsonic and Airsonic
 
 UPnP settings can be found in `Settings > UPnP`. Specify an accessible address within the LAN for the LAN Server address. You are probably using it when logging in.
 
-`http://<yourNasIP>:4040`
+`http://<YourHostIP>:4040`
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/554cbe0a-ea81-402d-95bf-4523a37fb9d2)
 
@@ -239,6 +239,8 @@ Jpsonic's Docker image supports graceful shutdown and exit codes will be properl
 [Watchtower](https://containrrr.dev/watchtower/) can be used to easily schedule automatic updates of your Docker images. Jpsonic may release patches for library updates, urgent issues, and issues pointed out by users after the release. In particular, library updates are cumulatively released at a certain frequency, so if you leave it to automatic updates, you will be able to save time and effort. Linux-side components included in Docker will also be modernized when patches are released.
 
 
+### With docker-compose
+
 Get **docker-compose.watchtower.yml**.
 
 ```
@@ -249,3 +251,7 @@ vi docker-compose.watchtower.yml
 Check the TIME_ZONE, also the Cron schedule (by default the check will be done at 1:00 AM every day). After rewriting the settings, just run the following command.
 
 ```docker-compose -f docker-compose.watchtower.yml up -d```
+
+### With DSM Task Scheduler
+
+WIP
