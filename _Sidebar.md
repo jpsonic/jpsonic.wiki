@@ -13,4 +13,6 @@
      * [Login](https://github.com/jpsonic/jpsonic/wiki/Installation#login)
      * [Shutdown](https://github.com/jpsonic/jpsonic/wiki/Installation#shutdown)
      * [Auto update settings](https://github.com/jpsonic/jpsonic/wiki/Installation#auto-update-settings)
+       * [With docker-compose](https://github.com/jpsonic/jpsonic/wiki/Installation#with-docker-compose-1)
+       * [With DSM Task Scheduler](https://github.com/jpsonic/jpsonic/wiki/Installation#with-dsm-task-scheduler)
  * [Package](https://github.com/jpsonic/jpsonic/wiki/Package)
