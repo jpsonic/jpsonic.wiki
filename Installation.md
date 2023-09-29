@@ -22,7 +22,7 @@ With Docker | If you are familiar with Linux, this method is the easiest. Can be
 With DSM Task Scheduler | With enough precedent, you may be able to paste commands to use Docker images. If you know the Synology NAS tools, you can operate Docker without using the console at all. Depending on the user, entry barriers may be lower. | Only available on Synology NAS.
 
 
-#  Standalone
+# Standalone
 
 It is possible to divert the [Airsonic Documentation](https://airsonic.github.io/docs/). There are many different methods, and users who choose this installation method often have a certain level of knowledge. Therefore, detailed explanation will be omitted here. Unlike Airsonic, the shortest command for Jpsonic would be:
 
@@ -53,10 +53,16 @@ If you want to use JNDI, you will choose this installation method. Jpsonic provi
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/b0b8b835-fd8e-4777-add2-d243de972d90)
 
 
+# Docker
 
-# Setup preparation using DSM
+___
 
 WIP: The following is being edited, now.
+
+<details>
+<summary>Setup preparation using DSM</summary>
+
+
 
 The steps shown in this document have been tested on Synology DSM. But, the Docker Compose steps are the same for common Linux. The only point to note is the directory structure(and the hostname), and it can be used as an introductory material without any discomfort.
 
@@ -96,12 +102,11 @@ Note that permission settings can also be done from `File Station`. jpsonic-data
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/e3467e2c-5ad4-44a9-9ab5-3acb6e0a8e28)
 
-# Setup with docker-compose
+</details>
 
-This section will guide you through how to configure Jpsonic container using Docker commands. Make sure that SSH can be used in advance. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root user every time you use Docker, we recommend creating an administrative group like this:
+Make sure that SSH can be used in advance. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root user every time you use Docker, we recommend creating an administrative group like this:
 
 <details>
-
 <summary>📝Allow specific users to use Docker commands</summary>
 
 What you do is the same as common Linux, but the commands used will be specific to Synology's OS.
@@ -148,7 +153,12 @@ sudo synopkgctl start Docker
 
 </details>
 
-## Get production.synology.yml
+
+## With docker-compose
+
+This section will guide you through how to configure Jpsonic container using Docker commands. 
+
+### Get production.synology.yml
 
 We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. Diversion to general Linux is possible. Get it and edit it.
 
@@ -174,13 +184,21 @@ uid=1027(jpsonic) gid=100(users) groups=100(users)
 It looks like uid=1027, gid=100.
 
 
-## Run docker-compose
+### Run docker-compose
 
 After rewriting the settings, just run the following command.
 
 ```docker-compose -f production.synology.yml up -d```
 
-## After starting
+
+## With DSM Task Scheduler(docker run)
+
+
+WIP
+
+# After starting
+
+## Login
 
 The database will be constructed at the first startup, so please wait for a while. If you haven't changed the port setting in production.synology.yml, you can access it at the following address.
 
@@ -201,7 +219,7 @@ UPnP settings can be found in `Settings > UPnP`. Specify an accessible address w
 
 UPnP is a protocol intended for use within a limited segment of a LAN. Do not enable it above the router.
 
-## Precautions when stopping
+## Shutdown
 
 DSM help says something like this :
 
@@ -216,7 +234,7 @@ Jpsonic's Docker image supports graceful shutdown and exit codes will be properl
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/61d72b84-7fea-4f95-964e-adcf714c54f1)
 
 
-# Automatic update settings
+## Automatic update settings
 
 [Watchtower](https://containrrr.dev/watchtower/) can be used to easily schedule automatic updates of your Docker images. Jpsonic may release patches for library updates, urgent issues, and issues pointed out by users after the release. In particular, library updates are cumulatively released at a certain frequency, so if you leave it to automatic updates, you will be able to save time and effort. Linux-side components included in Docker will also be modernized when patches are released.
 
