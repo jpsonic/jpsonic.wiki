@@ -55,6 +55,31 @@ If you want to use JNDI, you will choose this installation method. If you resear
 
 # Docker
 
+Now, here's the main topic. Standalone or App Server installation procedures are still useful, and depending on the platform, they are a compact deployment step. For this reason, I am deeply grateful to those who publish procedures based on specific cases.
+
+On the other hand, in typical streaming server issues&bug reports, some percentage of these are always related to installation-related issues. Note that many of these can be encapsulated in container-based virtual environments such as Docker. Container virtualization technology hides installation complexity well and can cover most of the issues you need to consider when installing. And it's easy to handle.
+
+
+## Preparing for installation with Docker
+
+Change some settings. **Be sure to check at least the following!**
+
+ - USER_ID
+ - GROUP_ID
+ - TIME_ZONE
+ - Check if the path of the directory volume that you have already created is correct.
+
+To find the ID of the account Jpsonic, do the following:
+
+```
+$ id jpsonic
+uid=1027(jpsonic) gid=100(users) groups=100(users)
+```
+
+It looks like uid=1027, gid=100.
+
+
+
 ___
 
 WIP: The following is being edited, now.
@@ -167,21 +192,7 @@ wget https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/pro
 vi production.synology.yml
 ```
 
-Change some settings. **Be sure to check at least the following!**
 
- - USER_ID
- - GROUP_ID
- - TIME_ZONE
- - Check if the path of the directory volume that you have already created is correct.
-
-Find the ID of the account to run Jpsonic that you created in the previous section.
-
-```
-$ id jpsonic
-uid=1027(jpsonic) gid=100(users) groups=100(users)
-```
-
-It looks like uid=1027, gid=100.
 
 
 ### Run docker-compose
