@@ -234,7 +234,7 @@ Jpsonic's Docker image supports graceful shutdown and exit codes will be properl
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/61d72b84-7fea-4f95-964e-adcf714c54f1)
 
 
-## Automatic update settings
+## Auto update settings
 
 [Watchtower](https://containrrr.dev/watchtower/) can be used to easily schedule automatic updates of your Docker images. Jpsonic may release patches for library updates, urgent issues, and issues pointed out by users after the release. In particular, library updates are cumulatively released at a certain frequency, so if you leave it to automatic updates, you will be able to save time and effort. Linux-side components included in Docker will also be modernized when patches are released.
 
