@@ -48,7 +48,7 @@ There are many different methods, and users who choose this installation method 
 
 If you start Jpsonic as Standalone, the embedded Jetty will be used as App Server(Same as Subsonic, but latest). When deploying jpsonic.war to App Server, both Tomcat and Jetty can be used. See [System Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#system-requirements) for further information.
 
-If you want to use JNDI, you will choose this installation method. Jpsonic provides Resource Settings Helper to assist with JNDI settings. If you research on the web regarding JNDI connectivity for Subsonic/Airsonic, the information may be outdated. Jpsonic has added a simple Help page to its web pages to reduce the burden of document maintenance. It is best to refer to the settings page after logging in.
+If you want to use JNDI, you will choose this installation method. If you research on the web regarding JNDI connectivity for Subsonic/Airsonic, the information may be outdated. Jpsonic provides Resource Settings Helper to assist with JNDI settings. It is best to refer to the settings page after logging in.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/b0b8b835-fd8e-4777-add2-d243de972d90)
 
