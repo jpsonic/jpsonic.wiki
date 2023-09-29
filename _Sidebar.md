@@ -8,7 +8,7 @@
    * [With App Server](https://github.com/jpsonic/jpsonic/wiki/Installation#with-app-server)
    * [Docker](https://github.com/jpsonic/jpsonic/wiki/Installation#docker)
      * [With docker-compose](https://github.com/jpsonic/jpsonic/wiki/Installation#with-docker-compose)
-     * [With DSM Task Scheduler(docker run)](https://github.com/jpsonic/jpsonic/wiki/Installation#with-dsm-task-schedulerdocker-run)
+     * [With DSM Task Scheduler](https://github.com/jpsonic/jpsonic/wiki/Installation#with-dsm-task-schedulerdocker-run)
    * [After starting](https://github.com/jpsonic/jpsonic/wiki/Installation#after-starting)
      * [Login](https://github.com/jpsonic/jpsonic/wiki/Installation#login)
      * [Shutdown](https://github.com/jpsonic/jpsonic/wiki/Installation#shutdown)
