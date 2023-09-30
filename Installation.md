@@ -3,7 +3,7 @@
 
 This document explains how to run Jpsonic and how to configure automatic updates. The goal is to install the latest Jpsonic on a PC, NAS, VPS, etc. environment and reach the login screen.
 
-There are several ways to deploy Jpsonic in a production environment. Each method requires slightly different prerequisite knowledge, so the learning curve may be different. If possible, basic knowledge of Linux and Docker is preferred. 
+There are several ways to deploy Jpsonic in a production environment. Each method requires slightly different prerequisite knowledge, so the learning curve may be different. If possible, basic knowledge of Linux and Docker is preferred. In the case of Sylology NAS, Copy&Paste will probably do the trick.
 
 Install methods / Know of ... | Linux commands | Java App Server | Docker
 -- | -- | -- | --
@@ -209,21 +209,101 @@ After rewriting the settings, just run the following command.
 
 ```docker-compose -f production.synology.yml up -d```
 
-After startup, production.synology.yml is not needed, so there is no problem in deleting it. However, if you want to delete the container and recreate it, or if you plan to move it to another environment, it is a good idea to back production.synology.yml up. This file will also be useful if you want to create an integrated environment with an Http server or external database.
+After startup, production.synology.yml is not needed, so there is no problem in deleting it. However, if you want to delete the container and recreate it, or if you plan to move it to another environment, it is a good idea to back production.synology.yml up. This file will also be useful if you want to create an integrated environment with an HTTP server or external database.
 
 ## With DSM Task Scheduler(docker run)
 
+Let's create a User-defined-script.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/9b05eaa3-742c-4ded-95f3-fdbe341676fe)
 
-
+Name it as you like. If a user  to run Docker has been created, it is best to use that user. See [Preparing for installation with Docker](https://github.com/jpsonic/jpsonic/wiki/Installation#preparing-for-installation-with-docker). Otherwise, you have no choice but to use the root user. In that case a warning will be printed. Jpsonic runs the main process as the specified user, so there is no major problem.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/45301b31-33d6-49a0-86de-a8a43744fcdd)
 
+Since it is not something that is executed regularly, there is no problem in specifying it on the same day.
+
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/9db5b5fc-e2f5-4c81-a47d-da31e4163510)
+
+Write the spell in the Run command text area.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/05def81b-b4fe-4a30-9e3d-747ea6519381)
 
+#### Run command
+
+The spell written here is the docker command itself. (For Synology NAS, using this eliminates the need for SSH console configuration.)
+
+```
+docker run -d \
+   --name jpsonic \
+   --net=host \
+   --hostname=SynologyNAS \
+   --pid=host \
+   --label=com.centurylinklabs.watchtower.enable=true \
+   -v 【Path to jpsonic Data directory】:/jpsonic/data \
+   -v 【Path to jpsonic Music directory】:/jpsonic/music \
+   -v 【Path to jpsonic Podcasts directory】:/jpsonic/podcasts \
+   -v 【Path to jpsonic Playlists directory】:/jpsonic/playlists \
+   --memory=【Docker max memory】 \
+   --memory-swappiness=1 \
+   -e JAVA_OPTS='-Xms【Java max memory】 -Xmx【Java max memory】 -XX:+UseG1GC -XX:MaxGCPauseMillis=500' \
+   -e JPSONIC_PORT=【Port number used for HTTP】 \
+   -e UPNP_PORT=【Port number used for UPnP】 \
+   -e USER_ID=$(id -u 【User for running Jpsonic】) \
+   -e GROUP_ID=$(id -g 【User for running Jpsonic】) \
+   -e TIME_ZONE=【Your Timezone】 \
+   -e CONTEXT_PATH=/ \
+   -e BANNER_MODE=OFF \
+   -e TINI_SUBREAPER=true \
+   --stop-timeout=30 \
+   jpsonic/jpsonic:latest
+```
+
+ - Please enter the volume paths of the four directories to【Path to ***】.
+ - Please enter the user you created in advance to 【User for running Jpsonic】.
+ - Please enter Timezone to【Your Timezone】.
+ - Please enter the Port used for HTTP/UPnP in 【Port number used for ***】.
+ - Please rewrite 【Docker max memory】and 【Java max memory】. It is possible to adjust the memory used according to the number of songs. See [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#memory-requirements).
+
+<details>
+<summary>Sample</summary>
+
+```
+docker run -d \
+   --name jpsonic \
+   --net=host \
+   --hostname=SynologyNAS \
+   --pid=host \
+   --label=com.centurylinklabs.watchtower.enable=true \
+   -v /volume1/docker/jpsonic-data:/jpsonic/data \
+   -v /volume1/Music:/jpsonic/music \
+   -v /volume1/Podcasts:/jpsonic/podcasts \
+   -v /volume1/Playlists:/jpsonic/playlists \
+   --memory=1024m \
+   --memory-swappiness=1 \
+   -e JAVA_OPTS='-Xms640m -Xmx640m -XX:+UseG1GC -XX:MaxGCPauseMillis=500' \
+   -e JPSONIC_PORT=4040 \
+   -e UPNP_PORT=4041 \
+   -e USER_ID=$(id -u jpsonic) \
+   -e GROUP_ID=$(id -g jpsonic) \
+   -e TIME_ZONE=Asia/Tokyo \
+   -e CONTEXT_PATH=/ \
+   -e BANNER_MODE=OFF \
+   -e TINI_SUBREAPER=true \
+   --stop-timeout=30 \
+   jpsonic/jpsonic:latest
+```
+</details>
+
+Run it after saving.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/244e4833-0f25-45e4-8eb4-4078b91c65ba)
+
+#### Notes on docker commands
+
+[production.synology.yml](https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml) and docker commnd are not chicken and egg. It originally came from docker commands. However, docker commands are very complicated. Yes, it's very complicated. Jpsonic first provided production.synology.yml to simplify this.
+
+Please note that the above docker commands are limited to what you need. Several options are available. In production.synology.yml, Paramaters whose names are written in uppercase letters can be added in the docker command using the `-e <NAME>=<Value>` format. 
 
 
 
