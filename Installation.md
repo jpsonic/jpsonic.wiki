@@ -217,7 +217,7 @@ Let's create a User-defined-script.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/9b05eaa3-742c-4ded-95f3-fdbe341676fe)
 
-Name it as you like. If a user  to run Docker has been created, it is best to use that user. See [Preparing for installation with Docker](https://github.com/jpsonic/jpsonic/wiki/Installation#preparing-for-installation-with-docker). Otherwise, you have no choice but to use the root user. In that case a warning will be printed. Jpsonic runs the main process as the specified user, so there is no major problem.
+Name it as you like. If a user  to run Docker has been created, it is best to use that user. See [Preparing for installation with Docker](https://github.com/jpsonic/jpsonic/wiki/Installation#preparing-for-installation-with-docker). Otherwise, using the root user is your only option. In this case, we may need to send you a warning and confirmation email. Jpsonic runs its main process as the specified user, so there is no big problem in using the root user for creating container.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/45301b31-33d6-49a0-86de-a8a43744fcdd)
 
@@ -322,6 +322,7 @@ The user name and password immediately after installation is `admin`. Remember t
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/552afcc3-e72a-4cd0-8630-e522f941339e)
 
+## UPnP Settings
 
 Well, if you use NAS, UPnP will be very convenient. Unlike Subsonic and Airsonic, JPsonic's UPnP supports browsing various tree nodes such as indexes. BubbleUPnP and Hi-Fi Cast outperform all Subsonic apps when it comes to browsing and searching usability, playing ability, and device connectivity.
 
