@@ -128,7 +128,7 @@ Note that permission settings can also be done from `File Station`. jpsonic-data
 
 </details>
 
-Also, in the case of Synology DSM, if you work mainly on the console, it may be more convenient to create a user for Docker.
+Also, in the case of Synology DSM, if you work mainly on the console, it may be more convenient to create a user for Docker. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root user every time you use Docker, we recommend creating an administrative group like this:
 
 <details>
 <summary>📝Allow specific users to use Docker commands</summary>
@@ -178,19 +178,6 @@ sudo synopkgctl start Docker
 </details>
 
 
-
-
-
-
-
-
-
-
-
-
-Make sure that SSH can be used in advance. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root user every time you use Docker, we recommend creating an administrative group like this:
-
-
 ## With docker-compose
 
 This section will guide you through how to configure Jpsonic container with `docker-compose`. For users who do not want to use the console, see [With DSM Task Scheduler(docker run)](https://github.com/jpsonic/jpsonic/wiki/Installation#with-dsm-task-schedulerdocker-run).
@@ -227,7 +214,21 @@ After startup, production.synology.yml is not needed, so there is no problem in 
 ## With DSM Task Scheduler(docker run)
 
 
-WIP
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/9b05eaa3-742c-4ded-95f3-fdbe341676fe)
+
+
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/45301b31-33d6-49a0-86de-a8a43744fcdd)
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/9db5b5fc-e2f5-4c81-a47d-da31e4163510)
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/05def81b-b4fe-4a30-9e3d-747ea6519381)
+
+
+
+
+
+
 
 # After starting
 
