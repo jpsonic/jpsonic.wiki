@@ -5,7 +5,7 @@ This document explains how to run Jpsonic and how to configure automatic updates
 
 There are several ways to deploy Jpsonic in a production environment. Each method requires slightly different prerequisite knowledge, so the learning curve may be different. If possible, basic knowledge of Linux and Docker is preferred. 
 
-Install methosa / Know of ... | Linux commands | Java App Server | Docker
+Install methods / Know of ... | Linux commands | Java App Server | Docker
 -- | -- | -- | --
 Standalone | Required |   |  
 With App Server | Required | Required |  
@@ -19,7 +19,7 @@ Installation method | Pros | Cons
 Standalone | This is known as the most popular and basic method. You'll find many similar examples of Sonic Server on the web. The deployment size is the smallest. If you have used Subsonic or Airsonic, your reach will be faster. | The procedure depends on the platform. For example, on platforms where FFmpeg binaries are not easily available, FFmpeg must be compiled.
 With Appserver | Deployment is easy if you already have Tomcat or Jetty running. You can override Jpsonic's Thread and Database pooling settings. | Management of the app server itself is required. Know of Java is preferred.
 With Docker | If you are familiar with Linux, this method is the easiest. Can be used in a wide range of environments regardless of Linux distribution. Tuning using kernel parameters is provided as standard, and the environment reproducibility is high. It's also easy to set up an automatic update schedule. | Elementary know of using Docker is required. Also, compared to Jpsonic's war file, its Docker image download size is slightly larger.
-With DSM Task Scheduler | With enough precedent, you may be able to paste commands to use Docker images. If you know the Synology NAS tools, you can operate Docker without using the console at all. Depending on the user, entry barriers may be lower. | Only available on Synology NAS.
+With DSM Task Scheduler | If you know the Synology NAS tools, you can operate Docker without using the console at all. Depending on the user, entry barriers may be lower. | Only available on Synology NAS.
 
 
 # Standalone
@@ -62,27 +62,26 @@ On the other hand, in typical streaming server issues&bug reports, some percenta
 
 ## Preparing for installation with Docker
 
-Change some settings. **Be sure to check at least the following!**
+There are some things you need to prepare in advance when installing Jpsonic using Docker. No worries. It's similar to many other media servers.
 
- - USER_ID
- - GROUP_ID
- - TIME_ZONE
- - Check if the path of the directory volume that you have already created is correct.
+ - **Create 4 Directories.** Directory to save jpsonic data, Music, Podcasts, Playlists.
+ - **Please create a user account to run Jpsonic.** This user must have read and write permissions to the four directories listed above.
+ - **Please check your Timezone.**
 
-To find the ID of the account Jpsonic, do the following:
+Please note that sample strings similar to the following are used in the installation instructions:
 
-```
-$ id jpsonic
-uid=1027(jpsonic) gid=100(users) groups=100(users)
-```
+Items | Sample
+-- | --
+Directory to save jpsonic data | /volume1/docker/jpsonic-data
+Directory of Music | /volume1/Music
+Directory of Podcasts | /volume1/Podcasts
+Directory of Playlists | /volume1/Playlists
+User | jpsonic
+Timezone | Asia/Tokyo
 
-It looks like uid=1027, gid=100.
+Synology DSM-like path names are used in Sample, but there are no special rules for path names. All of these should be tailored to your environment. 
 
-
-
-___
-
-WIP: The following is being edited, now.
+For Synology DSM, you will be doing these on the Browser.
 
 <details>
 <summary>Setup preparation using DSM</summary>
@@ -129,7 +128,7 @@ Note that permission settings can also be done from `File Station`. jpsonic-data
 
 </details>
 
-Make sure that SSH can be used in advance. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root user every time you use Docker, we recommend creating an administrative group like this:
+Also, in the case of Synology DSM, if you work mainly on the console, it may be more convenient to create a user for Docker.
 
 <details>
 <summary>📝Allow specific users to use Docker commands</summary>
@@ -177,6 +176,35 @@ sudo synopkgctl start Docker
 ```
 
 </details>
+
+
+
+
+
+___
+
+WIP: The following is being edited, now.
+
+
+
+Change some settings. **Be sure to check at least the following!**
+
+ - USER_ID
+ - GROUP_ID
+ - TIME_ZONE
+ - Check if the path of the directory volume that you have already created is correct.
+
+To find the ID of the account Jpsonic, do the following:
+
+```
+$ id jpsonic
+uid=1027(jpsonic) gid=100(users) groups=100(users)
+```
+
+It looks like uid=1027, gid=100.
+
+
+Make sure that SSH can be used in advance. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root user every time you use Docker, we recommend creating an administrative group like this:
 
 
 ## With docker-compose
