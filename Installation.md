@@ -210,9 +210,11 @@ We provide a [production.synology.yml](https://raw.githubusercontent.com/jpsonic
 wget https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml
 vi production.synology.yml
 ```
-
-
-
+ - Please change the volume paths of the four directories created in advance.
+ - Please enter the uid/gid of the user you created in advance.
+ - Please rewrite Timezone.
+ - Please enter the Port used for HTTP/UPnP in JPSONIC_PORT/UPNP_PORT.
+ - It is possible to adjust the memory used according to the number of songs. See [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#memory-requirements).
 
 ### Run docker-compose
 
@@ -220,6 +222,7 @@ After rewriting the settings, just run the following command.
 
 ```docker-compose -f production.synology.yml up -d```
 
+After startup, production.synology.yml is not needed, so there is no problem in deleting it. However, if you want to delete the container and recreate it, or if you plan to move it to another environment, it is a good idea to back production.synology.yml up. This file will also be useful if you want to create an integrated environment with an Http server or external database.
 
 ## With DSM Task Scheduler(docker run)
 
