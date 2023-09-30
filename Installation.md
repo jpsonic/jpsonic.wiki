@@ -181,27 +181,11 @@ sudo synopkgctl start Docker
 
 
 
-___
-
-WIP: The following is being edited, now.
 
 
 
-Change some settings. **Be sure to check at least the following!**
 
- - USER_ID
- - GROUP_ID
- - TIME_ZONE
- - Check if the path of the directory volume that you have already created is correct.
 
-To find the ID of the account Jpsonic, do the following:
-
-```
-$ id jpsonic
-uid=1027(jpsonic) gid=100(users) groups=100(users)
-```
-
-It looks like uid=1027, gid=100.
 
 
 Make sure that SSH can be used in advance. A note specific to DSM is that by default DSM is configured to run Docker with root privileges. If you don't want to use root user every time you use Docker, we recommend creating an administrative group like this:
@@ -209,11 +193,18 @@ Make sure that SSH can be used in advance. A note specific to DSM is that by def
 
 ## With docker-compose
 
-This section will guide you through how to configure Jpsonic container using Docker commands. 
+This section will guide you through how to configure Jpsonic container with `docker-compose`. For users who do not want to use the console, see [With DSM Task Scheduler(docker run)](https://github.com/jpsonic/jpsonic/wiki/Installation#with-dsm-task-schedulerdocker-run).
+
+Please check the uid and gid of the user who will run Jpsonic in advance. 
+
+```
+$ id jpsonic
+uid=1027(jpsonic) gid=100(users) groups=100(users)
+```
 
 ### Get production.synology.yml
 
-We provide a production.synology.yml that assumes a standard Synology DS220+ configuration. Diversion to general Linux is possible. Get it and edit it.
+We provide a [production.synology.yml](https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml) that assumes a standard Synology DS220+ configuration. Diversion to general Linux is possible. Get it and edit it.
 
 ```
 wget https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml
