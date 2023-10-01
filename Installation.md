@@ -385,4 +385,6 @@ Check the TIME_ZONE, also the Cron schedule (by default the check will be done a
 
 ### With DSM Task Scheduler
 
-WIP
+It's a famous tool, so if you search, you're sure to find it.
+
+ - [Synology: 30 Second Watchtower Install Using Task Scheduler & Docker](https://mariushosting.com/synology-30-second-watchtower-install-using-task-scheduler-docker/)
