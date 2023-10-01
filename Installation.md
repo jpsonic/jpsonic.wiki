@@ -334,6 +334,24 @@ UPnP settings can be found in `Settings > UPnP`. Specify an accessible address w
 
 UPnP is a protocol intended for use within a limited segment of a LAN. Do not enable it above the router.
 
+## UPnP App Settings
+
+Some UPnP apps implement search correctly according to the UPnP specification, while others only support local search. Currently, the best UPnP app among Android Apps is [BubbleUPnP for DLNA/Chromecast](https://play.google.com/store/apps/details?id=com.bubblesoft.android.bubbleupnp), but BubbleUPnP supports both server side and local. Therefore, when using BubbleUPnP, it is a good idea to check whether server-side search is performed correctly.
+
+This setting can be done in `Devices > Jpsonic > Settings`.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/6bfb0155-66ac-4036-9862-1a428efbe8c4)
+
+Enable Force server-side search.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/4a227150-b1e7-4c62-b920-4aad06b95435)
+
+Jpsonic uses a Japanese search engine, but it probably has relatively high accuracy among all Sonic servers no matter what language you target. Also, the speed target is 500ms, which is the same as DLNA. In addition, sort tags are included in the search, and Composer is also available as an option.
+
+Note that search functionality will be degraded in apps that do not support server-side search. Web pages, Subsonic Apps, and UPnP Apps will return exactly the same search results if you only use apps with the correct API implementation.
+
+
+
 ## Shutdown
 
 DSM help says something like this :
