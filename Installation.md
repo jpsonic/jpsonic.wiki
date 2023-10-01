@@ -244,7 +244,7 @@ docker run -d \
    -v <Path to jpsonic Music directory>:/jpsonic/music \
    -v <Path to jpsonic Podcasts directory>:/jpsonic/podcasts \
    -v <Path to jpsonic Playlists directory>:/jpsonic/playlists \
-   --memory=<Docker max memory】 \
+   --memory=<Docker max memory> \
    --memory-swappiness=1 \
    -e JAVA_OPTS='-Xms<Java max memory> -Xmx<Java max memory> -XX:+UseG1GC -XX:MaxGCPauseMillis=500' \
    -e JPSONIC_PORT=<Port number used for HTTP> \
@@ -258,12 +258,6 @@ docker run -d \
    --stop-timeout=30 \
    jpsonic/jpsonic:latest
 ```
-
- - Please enter the volume paths of the four directories to【Path to ***】.
- - Please enter the user you created in advance to 【User for running Jpsonic】.
- - Please enter Timezone to【Your Timezone】.
- - Please enter the Port used for HTTP/UPnP in 【Port number used for ***】.
- - Please rewrite 【Docker max memory】and 【Java max memory】. It is possible to adjust the memory used according to the number of songs. See [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#memory-requirements).
 
 <details>
 <summary>Sample</summary>
@@ -294,6 +288,12 @@ docker run -d \
    jpsonic/jpsonic:latest
 ```
 </details>
+
+ - Please enter the volume paths of the four directories to【Path to ***】.
+ - Please enter the user you created in advance to 【User for running Jpsonic】.
+ - Please enter Timezone to【Your Timezone】.
+ - Please enter the Port used for HTTP/UPnP in 【Port number used for ***】.
+ - Please rewrite 【Docker max memory】and 【Java max memory】. It is possible to adjust the memory used according to the number of songs. See [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90-Memory-configuration#memory-requirements).
 
 Run it after saving.
 
