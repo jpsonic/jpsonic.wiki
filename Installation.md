@@ -346,8 +346,9 @@ Enable Force server-side search.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/4a227150-b1e7-4c62-b920-4aad06b95435)
 
-Jpsonic uses a Japanese search engine, but it probably has relatively high accuracy among all Sonic servers no matter what language you target. Also, the speed target is 500ms, which is the same as DLNA. Designed with diversity in mind, searches include sorting tags and can be easily linked to voice input in any language using auxiliary input. Composer is also available as an option. Note that search features will be degraded in apps that do not support server-side search. Web pages, Subsonic Apps, and UPnP Apps will return exactly the same search results if you only use apps with the correct API implementation. 
+Although Jpsonic uses a Japanese search engine, we believe it has the highest search accuracy of all servers that support the Subsonic API, regardless of target language. Designed with diversity in mind, searche targets include sorting tags and can be easily linked to voice input in any language using auxiliary input. Composer is also available as an option. Note that search accuracy will be degraded in apps that do not support server-side search. Web pages, Subsonic Apps, and UPnP Apps will return exactly the same search results if you only use Jpsonic and apps with the correct API implementation. 
 
+Also, the speed target is 500ms or less, which is the same as DLNA. Using Jpsonic's server-side search for large libraries will likely outperform local search, even in terms of speed. Which is faster: searching for documents on your PC or search engine on the web? 
 
 
 ## Shutdown
