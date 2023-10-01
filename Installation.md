@@ -240,18 +240,18 @@ docker run -d \
    --hostname=SynologyNAS \
    --pid=host \
    --label=com.centurylinklabs.watchtower.enable=true \
-   -v 【Path to jpsonic Data directory】:/jpsonic/data \
-   -v 【Path to jpsonic Music directory】:/jpsonic/music \
-   -v 【Path to jpsonic Podcasts directory】:/jpsonic/podcasts \
-   -v 【Path to jpsonic Playlists directory】:/jpsonic/playlists \
-   --memory=【Docker max memory】 \
+   -v <Path to jpsonic Data directory>:/jpsonic/data \
+   -v <Path to jpsonic Music directory>:/jpsonic/music \
+   -v <Path to jpsonic Podcasts directory>:/jpsonic/podcasts \
+   -v <Path to jpsonic Playlists directory>:/jpsonic/playlists \
+   --memory=<Docker max memory】 \
    --memory-swappiness=1 \
-   -e JAVA_OPTS='-Xms【Java max memory】 -Xmx【Java max memory】 -XX:+UseG1GC -XX:MaxGCPauseMillis=500' \
-   -e JPSONIC_PORT=【Port number used for HTTP】 \
-   -e UPNP_PORT=【Port number used for UPnP】 \
-   -e USER_ID=$(id -u 【User for running Jpsonic】) \
-   -e GROUP_ID=$(id -g 【User for running Jpsonic】) \
-   -e TIME_ZONE=【Your Timezone】 \
+   -e JAVA_OPTS='-Xms<Java max memory> -Xmx<Java max memory> -XX:+UseG1GC -XX:MaxGCPauseMillis=500' \
+   -e JPSONIC_PORT=<Port number used for HTTP> \
+   -e UPNP_PORT=<Port number used for UPnP> \
+   -e USER_ID=$(id -u <User for running Jpsonic>) \
+   -e GROUP_ID=$(id -g <User for running Jpsonic>) \
+   -e TIME_ZONE=<Your Timezone> \
    -e CONTEXT_PATH=/ \
    -e BANNER_MODE=OFF \
    -e TINI_SUBREAPER=true \
@@ -303,7 +303,7 @@ Run it after saving.
 
 [production.synology.yml](https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml) and docker commnd are not chicken and egg. It originally came from docker commands. However, docker commands are very complicated. Yes, it's very complicated. Jpsonic first provided production.synology.yml to simplify this.
 
-Please note that the above docker commands are limited to what you need. Several options are available. In production.synology.yml, Paramaters whose names are written in uppercase letters can be added in the docker command using the `-e <NAME>=<Value>` format. 
+Please note that the above docker commands are limited to what you need. Several options are available. Paramaters whose names are written in uppercase letters in production.synology.yml can be added in the docker command using the `-e <NAME>=<Value>` format. 
 
 
 
