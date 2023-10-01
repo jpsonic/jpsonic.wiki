@@ -10,7 +10,7 @@ Install methods / Know of ... | Linux commands | Java App Server | Docker
 Standalone | Required |   |  
 With App Server | Required | Required |  
 With Docker | Required |   | Required
-With DSM Task Scheduler | (Required) |   | (Required)
+With DSM Task Scheduler | If possible |   | If possible
 
 Each has pros and cons.
 
