@@ -12,6 +12,7 @@
    * [After starting](https://github.com/jpsonic/jpsonic/wiki/Installation#after-starting)
      * [Login](https://github.com/jpsonic/jpsonic/wiki/Installation#login)
      * [UPnP Settings](https://github.com/jpsonic/jpsonic/wiki/Installation#upnp-settings)
+     * [UPnP App Settings](https://github.com/jpsonic/jpsonic/wiki/Installation#upnp-app-settings)
      * [Shutdown](https://github.com/jpsonic/jpsonic/wiki/Installation#shutdown)
      * [Auto update settings](https://github.com/jpsonic/jpsonic/wiki/Installation#auto-update-settings)
        * [With docker-compose](https://github.com/jpsonic/jpsonic/wiki/Installation#with-docker-compose-1)
