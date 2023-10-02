@@ -19,7 +19,7 @@ Installation method | Pros | Cons
 Standalone | This is known as the most popular and basic method. You'll find many similar examples of Sonic Server on the web. The deployment size is the smallest. If you have used Subsonic or Airsonic, your reach will be faster. | The procedure depends on the platform. For example, on platforms where FFmpeg binaries are not easily available, FFmpeg must be compiled.
 With Appserver | Deployment is easy if you already have Tomcat or Jetty running. You can override Jpsonic's Thread and Database pooling settings. | Management of the app server itself is required. Know of Java is preferred.
 With Docker | If you are familiar with Linux, this method is the easiest. Can be used in a wide range of environments regardless of Linux distribution. Tuning using kernel parameters is provided as standard, and the environment reproducibility is high. It's also easy to set up an automatic update schedule. | Elementary know of using Docker is required. Also, compared to Jpsonic's war file, its Docker image download size is slightly larger.
-With DSM Task Scheduler | If you know the Synology NAS tools, you can operate Docker without using the console at all. Depending on the user, entry barriers may be lower. | Only available on Synology NAS.
+With DSM Task Scheduler | If you know the Synology NAS tools, you can operate Docker without using the console at all. Depending on the user, entry barriers may be lower. | Only available on Synology NAS. If you're not using DSM, you'll probably need a tool that allows you to kick a shell without using Terminal.
 
 
 # Standalone
