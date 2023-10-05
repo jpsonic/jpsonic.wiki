@@ -217,7 +217,7 @@ Let's create a User-defined-script.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/9b05eaa3-742c-4ded-95f3-fdbe341676fe)
 
-Name it as you like. If a user  to run Docker has been created, it is best to use that user. See [Preparing for installation with Docker](https://github.com/jpsonic/jpsonic/wiki/Installation#preparing-for-installation-with-docker). Otherwise, using the root user is your only option. In this case, we may need to send you a warning and confirmation email. Jpsonic runs its main process as the specified user, so there is no big problem in using the root user for creating container.
+Name it as you like. If a user  to run Docker has been created, it is best to use that user. See [Preparing for installation with Docker](https://github.com/jpsonic/jpsonic/wiki/Installation#preparing-for-installation-with-docker). Otherwise, using the root user is your only option. In this case, we may need to send you a warning and confirmation email. Jpsonic reads and writes files with the specified user privileges, so there is no big problem in using the root user for creating container.
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/45301b31-33d6-49a0-86de-a8a43744fcdd)
 
