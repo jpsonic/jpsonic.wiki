@@ -18,7 +18,7 @@ Jpsonic was developed so as not to raise the requirements too much compared to l
 
  - 1. For Standalone
    - OS : OS that can run Java
-   - Java : Java 17, 18, 19, 20
+   - Java : Java 17, 21
  - 2. When using Application Server
    - Satisfies condition 1, and ... One of the following:
      - Tomcat : 9.x
