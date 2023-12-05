@@ -28,7 +28,7 @@ It is possible to divert the [Airsonic Documentation](https://airsonic.github.io
 
 `java -Xms512m -Xmx512m -XX:MaxGCPauseMillis=500 -jar jpsonic.war`
 
-This is because modern JVM specifications are different from the Airsonic era. See [Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90) for further information.
+This is because modern JVM specifications are different from the Airsonic era. See [Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements) for further information.
 
 
 There are also people who have introduced examples on various distributions. Thank you!
@@ -46,7 +46,7 @@ AlmaLinux8,AlmaLinux9 | centossrv.com | [centossrv.com](https://centossrv.com/al
 
 There are many different methods, and users who choose this installation method often have a certain level of knowledge. Therefore, detailed explanation will be omitted here.
 
-If you start Jpsonic as Standalone, the embedded Jetty will be used as App Server(Same as Subsonic, but latest). When deploying jpsonic.war to App Server, both Tomcat and Jetty can be used. See [System Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90#system-requirements) for further information.
+If you start Jpsonic as Standalone, the embedded Jetty will be used as App Server(Same as Subsonic, but latest). When deploying jpsonic.war to App Server, both Tomcat and Jetty can be used. See [System Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements#system-requirements) for further information.
 
 If you want to use JNDI, you will choose this installation method. If you research on the web regarding JNDI connectivity for Subsonic/Airsonic, the information may be outdated. Jpsonic provides Resource Settings Helper to assist with JNDI settings. It is best to refer to the settings page after logging in.
 
@@ -201,7 +201,7 @@ vi production.synology.yml
  - Please enter the uid/gid of the user you created in advance.
  - Please rewrite Timezone.
  - Please enter the Port used for HTTP/UPnP in JPSONIC_PORT/UPNP_PORT.
- - It is possible to adjust the memory used according to the number of songs. See [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90#memory-requirements).
+ - It is possible to adjust the memory used according to the number of songs. See [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements#memory-requirements).
 
 ### Run docker-compose
 
@@ -293,7 +293,7 @@ docker run -d \
  - Please enter the user you created in advance to 【User for running Jpsonic】.
  - Please enter Timezone to【Your Timezone】.
  - Please enter the Port used for HTTP/UPnP in 【Port number used for ***】.
- - Please rewrite 【Docker max memory】and 【Java max memory】. It is possible to adjust the memory used according to the number of songs. See [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements-%E2%80%90#memory-requirements).
+ - Please rewrite 【Docker max memory】and 【Java max memory】. It is possible to adjust the memory used according to the number of songs. See [Memory Requirements](https://github.com/jpsonic/jpsonic/wiki/Requirements#memory-requirements).
 
 Run it after saving.
 
