@@ -11,10 +11,16 @@ The following is an example of performing test skip compilation for embedded Jet
 
 ``
 mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Ptomcat-embed -Prelease17
+``
+
+``
 mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Pjetty-embed -Prelease17
 ``
 
 ``
 mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Ptomcat-embed -Prelease21
+``
+
+``
 mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Pjetty-embed -Prelease21
 ``
