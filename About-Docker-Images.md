@@ -79,7 +79,7 @@ ___
 
 ### How to use ea (Early Access)
 
-Please note that Early Access Images are images for developers, unlike numbered versions. Jpsonic does not often use destructive development methods, but in some cases the data specifications may differ from the master branch (if necessary, of course). If you're not confident that you understand what's going on, you might want to create a backup of your regular data directory and use the copied directory.
+Please note that Early Access Images are images for developers, unlike numbered versions. Destructive development methods are rarely used in Jpsonic, but in some cases the data specifications may differ from the master branch (if necessary, of course). If you're not confident that you understand what's going on, you might want to create a backup of your regular data directory and use the copied directory.
 
 #### Purpose of use
 
