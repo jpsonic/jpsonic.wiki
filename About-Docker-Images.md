@@ -1,0 +1,90 @@
+
+
+### Available tags
+
+JPsonic's tagging rules are similar to those of major products. It will provide the latest tags, semantic version tags, etc.
+
+Tag | description
+-- | --
+latest | This is the latest transitive version. 
+1xx.xx.xx | Semantic version tags. Subsonic and its close relatives, Libresonic, used single-digit major version. Airsonic has 2 digits and Jpsonic has 3 digits.
+ea | This is for developers. Will be used for testing unpublished features.
+
+
+There are two groups of tags. Some have fixed image hashes for tags, while others are transitive.
+
+ - **FIXED** : Specify all versions. &lt;major&gt;/&lt;minor&gt;/&lt;patch&gt;(1xx.xx.xx)
+ - **TRANSITIVE** : latest, or &lt;major&gt;(1xx), or &lt;major&gt;/&lt;minor&gt;(1xx.xx), or ea
+
+**If Watchtower is running and Jpsonic's tag is one of TRANSITIVE, automatic updates are enabled.**
+
+e.g.
+
+ - If you do not want to use automatic updates, please specify the tag as a **major/minor/patch** full version.
+ - If you want to always use the latest version, please use **latest**. It works like an installed smartphone app will be updated without you having to do anything.
+ - If you do not want to switch major versions automatically, specify the major number (xxx) you want to use. Basically, it will be updated automatically, but if there is an update that has some kind of impact, you will need to check and switch the version semi-manually.
+ - If you want to receive only patches, specify major/minor (xxx.xx). If you only want security patches and fixes, use this method. However, if a new minor version has already been released subsequently, no patch updates will be performed after that.
+
+___
+
+
+### Tag variants
+
+It is also possible to use the enhanced image for technical verification or comparison purposes.
+
+ - At Jpsonic, all upstream images use <a href="https://hub.docker.com/_/eclipse-temurin">eclipse-temurin</a> .
+ - Basically, Alpine is provided, but you can also use Ubuntu Image by adding "jammy" to the end.
+   - When comparing Ubuntu and Alpine, Alpine is lighter. Ubuntu comes with gclib and Alpine uses musl.
+   - Alpine tends to adopt newer libraries more aggressively and may be better suited for advanced development. Versions such as ffmpeg may precede.
+ - JRE is used in [1xx.xx] and [latest], JDK is used in [ea].
+   - JRE is more lightweight.
+   - **[ea] image exports a JMX port(3333)**. If you need journaling and memory profiling features etc, use [ea].
+ - After v112.2.8, the suffix "-jammy-v7" is required only for arm/v7. This is because upstream Temurin does not yet provide arm/v7 Java21 environment.
+
+
+The image tag matrix looks like this:
+
+<table>
+<tr>
+<th>TAG</th>
+<th>JAVA</th>
+<th>OS:ARCH (eclipse-temurin)</th>
+</tr>
+<tr>
+<td>[1xx.x.x, latest]</td>
+<td>21-jre</td>
+<td class="s3" dir="ltr" rowspan="2">Alpine:amd64</td>
+</tr>
+<tr>
+<td>ea</td>
+<td>21-jdk</td>
+</tr>
+<tr>
+<td>[1xx.x.x, latest]-jammy</td>
+<td>21-jre</td>
+<td class="s3" dir="ltr" rowspan="2">Ubuntu: amd64, arm64/v8</td>
+</tr>
+<tr>
+<td>ea-jammy</td>
+<td>21-jdk</td>
+</tr>
+<tr>
+<td>[1xx.x.x, latest]-jammy-v7</td>
+<td>17-jre</td>
+<td class="s3" dir="ltr" rowspan="2">Ubuntu: arm/v7</td>
+</tr>
+</table>
+
+___
+
+### How to use ea (Early Access)
+
+Please note that Early Access Images are images for developers, unlike numbered versions. Jpsonic does not often use destructive development methods, but in some cases the data specifications may differ from the master branch (if necessary, of course). If you're not confident that you understand what's going on, you might want to create a backup of your regular data directory and use the copied directory.
+
+#### JMX setup
+
+When creating an app that runs on a virtual machine, it is difficult to know its memory and CPU usage using OS commands. Usually dedicated Profiler tools are used. In the case of Java,  [VisualVM](https://visualvm.github.io/) is probably the most famous free software.
+
+To use this kind of software, you need JDK, not JRE, and a dedicated connection port. (We don't want to mix these with regular products. That's why a dedicated "ea" image has been created!)
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/26363867-52bd-408f-a26d-2064c67ecf06)
