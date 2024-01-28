@@ -81,10 +81,57 @@ ___
 
 Please note that Early Access Images are images for developers, unlike numbered versions. Jpsonic does not often use destructive development methods, but in some cases the data specifications may differ from the master branch (if necessary, of course). If you're not confident that you understand what's going on, you might want to create a backup of your regular data directory and use the copied directory.
 
-#### JMX setup
+#### Purpose of use
 
 When creating an app that runs on a virtual machine, it is difficult to know its memory and CPU usage using OS commands. Usually dedicated Profiler tools are used. In the case of Java,  [VisualVM](https://visualvm.github.io/) is probably the most famous free software.
 
 To use this kind of software, you need JDK, not JRE, and a dedicated connection port. (We don't want to mix these with regular products. That's why a dedicated "ea" image has been created!)
 
 ![image](https://github.com/jpsonic/jpsonic/assets/27724847/26363867-52bd-408f-a26d-2064c67ecf06)
+
+#### JMX setup
+
+[production.synology.yml](https://raw.githubusercontent.com/jpsonic/jpsonic/master/install/docker/production.synology.yml) includes a JMX connection example as a comment. Please refer to this and rewrite Java Option. Please note that it is configured to allow **easy remote connection** to the NAS in your network. Of course, don't expose that port to the WAN. When going via WAN, it is a good idea to change SSL and authenticate to stronger ones.
+
+
+```
+     #JAVA_OPTS: >
+     #  -Xms512m
+     #  -Xmx512m
+     #  -XX:+UseG1GC
+     #  -XX:MaxGCPauseMillis=500
+     #  -Dcom.sun.management.jmxremote=true
+     #  -Dcom.sun.management.jmxremote.port=3333
+     #  -Dcom.sun.management.jmxremote.rmi.port=3333
+     #  -Dcom.sun.management.jmxremote.local.only=false
+     #  -Dcom.sun.management.jmxremote.ssl=false
+     #  -Dcom.sun.management.jmxremote.authenticate=false
+     #  -Djava.rmi.server.hostname=SynologyNAS
+```
+
+When using VisualVM, do the following.
+
+ - Download VisualVM from the [VisualVM site](https://visualvm.github.io/) and unzip it
+ - Rewrite `visualvm_jdkhome` in `[unziped]/etc/visualvm.conf`. e.g. `visualvm_jdkhome="C:\Java\jdk-21"`
+ - Start with `[unziped]/bin/visualvm.exe`
+   - If it does not start, the cache may be corrupted. Delete `[user dir]/AppData/Local/VisualVM` and `[user dir]/AppData/Roaming/VisualVM`
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/9f38ccd0-b36f-43dc-ae22-167eb269f677)
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/9b79f163-92e2-439f-933d-4af48c215edd)
+
+Yeah!
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/84cc4f86-3f27-4b5e-81a4-4bd8fefe67e7)
+
+Select `Add JMX Connection`
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/f0bee32e-4046-4db2-9236-0a25a86f9652)
+
+Let's specify the port.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/add3a084-fcd0-4294-8ee9-2714e4f36d7e)
+
+You will see jpsonic.war. Double-clicking this will display the first tab, allowing you to perform various analyses.
+
+![image](https://github.com/jpsonic/jpsonic/assets/27724847/e66574d4-47cd-4b39-b3b4-1c4afc5b29ab)
