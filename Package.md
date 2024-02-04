@@ -7,7 +7,7 @@ Check out with Git and compile with Maven. It is the same as creating a general 
 mvn clean package
 ``
 
-The following is an example of performing test skip compilation for embedded Jetty with the java15 compiler.
+The following is an example of performing test skip compilation for embedded Jetty or Tomcat.
 
 ``
 mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Ptomcat-embed -Prelease17
