@@ -1,14 +1,14 @@
 ## Overview
 
-WIP
+To achieve sustainable development, it is often important to clean up obsolete functions. In Jpsonic, if there are any concerns regarding the specifications or implementation of a legacy server's functionality, the functionality may be disabled by default.
 
+**Starting with v114, features marked as "deprecated" will be gradually removed.**
 
 
 ## Features suppressed 
 
-It is important to sort out areas where specifications are inconsistent due to development history and functions that have become obsolete due to generational changes. In Jpsonic, gray-implementations are suppressed from being used by default. This can be changed on the Settings page. Items listed here may be kept as is, removed, or reinstated with improvements. 
+You can check which features are currently suppressed by going to `Settings > General > Suppressed legacy features`. Items listed here may be kept as is, removed, or reinstated with improvements. 
 
-**Starting with v114, features marked as "deprecated" will be gradually removed.**
 
 ![image](https://github.com/tesshucom/jpsonic/assets/27724847/065898c6-aca4-470c-98cd-1d9a054773b5)
 
@@ -20,15 +20,13 @@ Use Internet TV/Radio | Its functionality remains very low because few people ma
 Use Jsonp | Considered undesirable in modern times for security reasons | Since it is one of the definitions of Subsonic API, it will not be actively deleted.
 Use Search Index Details | It is not a function of the media server. That would be a debug feature | It may be deleted someday
 Use Information about database tables | It is not a function of the media server. That would be a debug feature | It may be deleted someday
-Use Chromecast | Because a very low quality Javascript called [cast_sender.js](https://issuetracker.google.com/issues/36189708) is used. | It is possible to achieve it in other ways, but it is a very low priority. Since time immemorial, there have been apps that allow you to use Chromecast via UPnP. In other words, it is currently considered an unnecessary feature.
+Use Chromecast | Because a very low quality Javascript called [cast_sender.js](https://issuetracker.google.com/issues/36189708) is used. | It is possible to achieve it in other ways, but it is a very low priority. Since time immemorial, there have been apps that allow you to use Chromecast via UPnP. In other words, it is currently considered an unnecessary feature. It is well known that the best way to avoid bugs is to not implement.
 
 
 
 ### Features scheduled for removal
 
-As you can see, there are some unnecessary features and features that would have been better if they didn't exist in the first place. "Why not just delete it right away without going through any trouble?" That's right. Some may have already been deleted that way.
-
-To put it bluntly, it is more difficult for someone to read the intent and remove the code later than it is for someone to add source code on a whim. This is because, rather than simply deleting, there are cases where it is necessary to make some related modifications before deleting.Please note that we have taken some redundant steps to clarify the process and diff of feature removal. If the features that are currently suppressed are removed exactly, there will be no degradation-like impact for users who do not use those features. Very safe.
+As you can see, there are some unnecessary features and features that would have been better if they didn't exist in the first place. Please note that we have taken some redundant steps to clarify the process and diff of feature removal. If the features that are currently suppressed are removed exactly, there will be no degradation-like impact for users who do not use those features. Very safe.
 
 
 Features suppressed | Reason | Remarks
