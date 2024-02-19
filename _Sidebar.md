@@ -24,3 +24,5 @@
      * [Purpose of use](https://github.com/jpsonic/jpsonic/wiki/About-Docker-Images#purpose-of-use)
      * [JMX setup](https://github.com/jpsonic/jpsonic/wiki/About-Docker-Images#jmx-setup)
  * [Package](https://github.com/jpsonic/jpsonic/wiki/Package)
+ * [Suppressed or Removed Features](https://github.com/jpsonic/jpsonic/wiki/Suppressed-or-Removed-Features)
+
