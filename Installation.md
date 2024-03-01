@@ -1,7 +1,7 @@
 
 # Overview
 
-This document explains how to run Jpsonic and how to configure automatic updates. The goal is to install the latest Jpsonic on a PC, NAS, VPS, etc. environment and reach the login screen.
+This document explains how to run Jpsonic and how to configure automatic updates. The goal is to install the latest Jpsonic on a PC, NAS, VPS, etc. environment and reach the login page.
 
 There are several ways to deploy Jpsonic in a production environment. Each method requires slightly different prerequisite knowledge, so the learning curve may be different. If possible, basic knowledge of Linux and Docker is preferred. In the case of Sylology NAS, Copy&Paste will probably do the trick.
 
