@@ -53,7 +53,7 @@ The image tag matrix looks like this:
 <tr>
 <td>[1xx.x.x, latest]</td>
 <td>21-jre</td>
-<td class="s3" dir="ltr" rowspan="2">Alpine:amd64</td>
+<td class="s3" dir="ltr" rowspan="2">Alpine:amd64, arm64/v8</td>
 </tr>
 <tr>
 <td>ea</td>
