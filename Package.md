@@ -72,7 +72,7 @@ A good rule of thumb is that you will most likely try to release as soon as poss
 
 ### Docker file?
 
-Currently, Docker Hub's Docker Scout and Snyk are being used, but details have not been made public. (I think the same level of verification is possible with user tools such as Socker Desktop.)
+Currently, Docker Hub's Docker Scout and Snyk are being used, but details have not been made public. (I think the same level of verification is possible with user tools such as Docker Desktop.)
 
 Jpsonic's Alpine Image has achieved No vulnerabilities in v114.1. Although this is not a guarantee, it is believed that the quality will remain at or near this level in the future. Starting with v114.2, the freshness management strategy has become more extensive, and we are now conscious of whether Project's dependent libraries and Maven Plugins are the latest among the publicly available ones.
 
