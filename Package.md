@@ -31,7 +31,7 @@ mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Pjetty-embed -Prelease
 
 Deliverables (war) can be deployed to both Tomcat and Jetty. The Tomcat/Jetty flag will specify which one to use for the embedded application server for Standalone.
 
-## Some example verification commands
+## Some example verification commands (v114.1.1)
 
 This is an auxiliary command often used during development.
 
