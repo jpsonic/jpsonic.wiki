@@ -68,7 +68,7 @@ Basically, the latest one will be used. However, this is not necessarily an abso
 mvn versions:display-property-updates
 ``
 
-A good rule of thumb is that you will most likely try to release as soon as possible if there is known security. This may be provided immediately as a hotfix, or if it significantly impacts functionality, plans may be interrupted and the major version may be incremented. On the other hand, even if a new dependency provides exciting new functionality, the release timing may be slightly delayed if it affects data structures or requires careful testing. Everything is calculated backwards from the degree of impact on the product.
+A good rule of thumb is that you will most likely try to release as soon as possible if there is known security probrems. This may be provided immediately as a hotfix, or if it significantly impacts functionality, plans may be interrupted and the major version may be incremented. On the other hand, even if a new dependency provides exciting new functionality, the release timing may be slightly delayed if it affects data structures or requires careful testing. Everything is calculated backwards from the degree of impact on the product.
 
 ### Docker file?
 
