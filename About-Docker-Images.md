@@ -33,9 +33,8 @@ ___
 It is also possible to use the enhanced image for technical verification or comparison purposes.
 
  - At Jpsonic, all upstream images use <a href="https://hub.docker.com/_/eclipse-temurin">eclipse-temurin</a> .
- - Basically, Alpine is provided, but you can also use Ubuntu Image by adding "jammy" to the end.
-   - When comparing Ubuntu and Alpine, Alpine is lighter. Ubuntu comes with gclib and Alpine uses musl.
-   - Alpine tends to adopt newer libraries more aggressively and may be better suited for advanced development. Versions such as ffmpeg may precede.
+ - Basically, Alpine is provided, but you can also use UBI9 Image by adding "ubi9" to the end.
+   - When comparing UBI9, Ubuntu and Alpine, Alpine is the lightest. UBI9, Ubuntu comes with gclib and Alpine uses musl.
  - JRE is used in [1xx.xx] and [latest], JDK is used in [ea].
    - JRE is more lightweight.
    - **[ea] image exports a JMX port(3333)**. If you need journaling and memory profiling features etc, use [ea].
@@ -57,6 +56,15 @@ The image tag matrix looks like this:
 </tr>
 <tr>
 <td>ea</td>
+<td>21-jdk</td>
+</tr>
+<tr>
+<td>[1xx.x.x, latest]-ubi9</td>
+<td>21-jre</td>
+<td class="s3" dir="ltr" rowspan="2">Red Hat 9: amd64</td>
+</tr>
+<tr>
+<td>ea-ubi9</td>
 <td>21-jdk</td>
 </tr>
 <tr>
