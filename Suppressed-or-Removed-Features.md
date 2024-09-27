@@ -7,21 +7,26 @@ To achieve sustainable development, it is often important to clean up obsolete f
 
 ## Features suppressed 
 
-You can check which features are currently suppressed by going to `Settings > General > Suppressed legacy features`. Items listed here may be kept as is, removed, or reinstated with improvements. 
+You can check which features are currently suppressed by going to `Settings > General > Suppressed legacy features`. Items listed here may be kept as is, removed, or reinstated with improvements.
 
+![image](https://github.com/user-attachments/assets/1660954c-4493-4e52-acda-86d2afc293f0)
 
-![image](https://github.com/tesshucom/jpsonic/assets/27724847/065898c6-aca4-470c-98cd-1d9a054773b5)
-
+The following may be revised in a later version or may remain as is.
 
 Features suppressed | Reason | Remarks
 -- | -- | --
 Use Remember Me authentication | I haven't reviewed it in detail, but it seems like the encryption isn't strong enough. | The first thing to do is to fix the password related functionality. Let's improve their quality first. Remember Me is more of a last thing to do.
-Use Internet TV/Radio | Its functionality remains very low because few people maintain it. | You have to stop and think about whether that really has anything to do with Selfhosted. If  only an implementation relays external streaming, it may only technically introduce drawbacks and risks. (Podcasts are downloads, not relays. You can even run a security scan before playing. Technically it's a different kind of structure) No active removal, and improvements are desired but are of very low priority. 
+Use Internet TV/Radio | Its functionality remains very low because few people maintain it. | You have to stop and think about whether that really has　anything to do with Selfhosted. If  only an implementation relays external streaming, it may only technically introduce drawbacks and risks. (Podcasts are downloads, not relays. You can even run a security scan before playing. Technically it's a different kind of structure) No active removal, and improvements are desired but are of very low priority. 
 Use Jsonp | Considered undesirable in modern times for security reasons | Since it is one of the definitions of Subsonic API, it will not be actively deleted.
-Use Search Index Details | It is not a function of the media server. That would be a debug feature | It may be deleted someday
-Use Information about database tables | It is not a function of the media server. That would be a debug feature | It may be deleted someday
-Use Chromecast | Because a very low quality Javascript called [cast_sender.js](https://issuetracker.google.com/issues/36189708) is used. | It is possible to achieve it in other ways, but it is a very low priority. Since time immemorial, there have been apps that allow you to use Chromecast via UPnP. In other words, it is currently considered an unnecessary feature. It is well known that the best way to avoid bugs is to not implement.
 
+Anything marked as "Deprecated" will likely be removed in the near future.
+
+Features suppressed | Reason | Remarks
+-- | -- | --
+Use Search Index Details | It is not a function of the media server. That would be a debug feature | Please use Lucene Luke
+Use Information about database tables | It is not a function of the media server. That would be a debug feature | Please use some SQL tool
+Use Chromecast | Because a very low quality Javascript called [cast_sender.js](https://issuetracker.google.com/issues/36189708) is used. | I'm not negative about Chromecast. However, I think that handling it on the browser is not efficient. Please use UPnP Apps that support Chromecast, such as BubbleUPnP. It will have more powerful browsing/searching and Cast integration.
+Use Party Mode | The functionality is unclear, especially for first-time users. The implementation is also complicated. | This is to suppress some functions to avoid malfunctions. In my personal opinion, it would be better to find a better way to avoid malfunctions or to keep the functionality more general. It's too complicated and can be a blocker to web page maintenance.
 
 
 ## Features removed
