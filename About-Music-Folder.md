@@ -1,97 +1,49 @@
 # Jpsonic Music Folder Path Prohibited Rules
 
 ## Overview
+The primary rule for a Jpsonic music folder is that it must be a valid directory. Path validation checks the following:
+- The path is not null or empty.
+- The path does not contain parent directory traversal (`..`).
+- The path is a valid filesystem path according to Java NIO (`Path.of()`).
+- The path points to a directory (not a file).
 
-Jpsonic defines a strict but *practical* set of prohibited rules for music folder paths.
-These rules are derived directly from Jpsonic’s **actual implementation and test cases**,
-not from general filesystem theory.
+## OS-Independent Prohibited Rules
+| Short Name | Description | Example |
+|------------|------------|---------|
+| NullPath   | Path is null or empty | `null`, `""` |
+| Traversal  | Path contains parent directory traversal | `/../foo`, `C:\foo\..\bar` |
+| RootOnly   | Path refers to filesystem root | `/`, `\` |
 
-The purpose is to prevent **accidental duplicate registration, unintended overlap,
-and unsafe path usage** that commonly occur in everyday user operations.
+## Windows-Specific Examples (Informative)
+These are examples of how the OS interprets paths. The implementation does not explicitly prohibit them; they result from the OS's NIO behavior.
 
-This is intentionally a **finite prohibition list**.
-If real-world issues arise, new rules can be added explicitly.
+| Short Name | Description | Example |
+|------------|------------|---------|
+| BackslashRoot | Path starts with `\` (single backslash) | `\Users\Music` |
+| UNCExample | UNC path pointing to a directory | `\\192.168.1.1\shared\testDirectory` |
 
----
+> Note: Single backslash `\` paths or UNC paths pointing only to server/share (without a final folder) do not pass validation, as Java NIO treats the path as having no file name.
 
-## OS-Common Prohibited Rules
-
-| Category | Short Name | Description | Simple Example |
-|--------|------------|-------------|----------------|
-| Common | EMPTY | Null, empty, or whitespace-only paths are rejected | `""` ❌ |
-| Common | TRAVERSAL | Path traversal using `..` is not allowed | `/music/../other` ❌ |
-| Common | NO_FILENAME | Paths whose `Path.getFileName()` is `null` are rejected (no terminal directory) | `/` ❌ |
-| Common | INVALID_PATH | Paths rejected by `Path.of()` are invalid | `*invalid*` ❌ |
-| Common | OVERLAP | Nested or overlapping music folders are prohibited | `/music` + `/music/rock` ❌ |
-
----
-
-## Windows-Specific Prohibited Rules
-
-| Category | Short Name | Description | Simple Example |
-|--------|------------|-------------|----------------|
-| Windows | LEADING_BACKSLASH | Single leading backslash paths are rejected (unless UNC conditions are met) | `\music` ❌ |
-| Windows | UNC_PARTIAL | Incomplete UNC paths are rejected | `\\server` ❌ |
-| Windows | UNC_SHARE_ROOT | UNC share roots without a subdirectory are rejected | `\\server\share` ❌ |
-
-> Notes:
-> - UNC paths are conditionally accepted **only when they resolve to an actual directory**.
-> - Mapped drives (e.g. `Z:\music`) are valid because they are normal filesystem paths.
-
----
-
-## Linux-Specific Prohibited Rules
-
-| Category | Short Name | Description | Simple Example |
-|--------|------------|-------------|----------------|
-| Linux | WINDOWS_UNC | Windows UNC-style paths are rejected | `\\server\share` ❌ |
-| Linux | BACKSLASH_ROOT | Backslash-prefixed pseudo-roots are rejected | `\:` ❌ |
-
----
+## Linux-Specific Examples (Informative)
+| Short Name | Description | Example |
+|------------|------------|---------|
+| RootOnly   | Path is `/` | `/` |
+| ValidDir   | Any regular directory path | `/home/user/Music` |
+| Backslash  | Path containing `\` treated as literal | `/path\to\folder` |
 
 ## WSL-Specific Prohibited Rules (Supplementary)
+At present, Jpsonic does not introduce additional path-level prohibited rules specific to WSL (Windows Subsystem for Linux). Path validation follows the same rules as Linux-Specific Prohibited Rules.  
 
-At present, Jpsonic does not introduce additional path-level prohibited rules that are specific to WSL (Windows Subsystem for Linux).  
-Path validation follows the same rules as **Linux-Specific Prohibited Rules**.
+Windows-specific path forms (e.g. UNC paths starting with `\\`) are already rejected by the existing validator.
 
-Windows-specific path forms (for example, UNC paths starting with `\\`) are already rejected by the existing validator.
+## Notes on Performance and Practical Usage (Non-Prohibitive)
+- Recommended folder locations for WSL or Linux users: `/mnt/c/Users/***/Music`, `/mnt/c/Users/***/Music2`, `/mnt/c/Users/***/Music3`.
+- Avoid placing music folders in deeply nested or network-mounted paths that could degrade scanning performance.
 
-**Note:**
-
-When using Jpsonic on WSL, music folders are recommended to be placed under the Windows-mounted paths such as:
-
-- `/mnt/c/Users/<username>/Music`
-- `/mnt/c/Users/<username>/Music2`
-- `/mnt/c/Users/<username>/Music3`
-
-These locations provide better I/O performance and more predictable filesystem behavior compared to paths inside the WSL virtual filesystem (e.g. `/home`, `/var`).
-
-This is **not a prohibited rule**. Paths outside `/mnt` are technically valid, but users may experience slower scans or higher overhead depending on their environment.
-
----
-
-## Supplementary Rules (Design Intent)
-
-- Validation is performed **at registration time in the Controller**, not in the Service.
-- The goal is **accidental duplication prevention**, not perfect filesystem modeling.
-- Symbolic links and OS-level tricks can bypass these rules by design.
-- The validator intentionally avoids deep OS namespace semantics.
-
----
-
-## Why a “Prohibited Rules” List?
-
-- A universal whitelist is unrealistic across OS boundaries.
-- A prohibited list is:
-  - Explicit
-  - Finite
-  - Easy to reason about
-  - Easy to extend
-- Under normal usage, users almost never hit these rules.
-- When triggered, they indicate a *meaningful configuration mistake*.
-
----
+## Why Prohibited Rules Table
+- The prohibited rules are finite and well-defined.
+- Typical users will rarely encounter them.
+- Provides a clear communication bridge for reporting and documentation.
 
 ## In One Sentence
-
-> **Jpsonic prevents everyday, unintentional music folder duplication by rejecting only paths that are proven—by code and tests—to cause real operational problems.**
+A Jpsonic music folder must be a valid directory; all OS-specific behaviors are handled naturally via the OS, with the rules table showing prohibited patterns for clarity and user guidance.
