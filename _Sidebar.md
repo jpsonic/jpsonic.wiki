@@ -23,6 +23,8 @@
    * [How to use ea (Early Access)](https://github.com/jpsonic/jpsonic/wiki/About-Docker-Images#how-to-use-ea-early-access)
      * [Purpose of use](https://github.com/jpsonic/jpsonic/wiki/About-Docker-Images#purpose-of-use)
      * [JMX setup](https://github.com/jpsonic/jpsonic/wiki/About-Docker-Images#jmx-setup)
+ * [About Music Folder](https://github.com/jpsonic/jpsonic/wiki/About-Music-Folder)
  * [Package](https://github.com/jpsonic/jpsonic/wiki/Package)
  * [Suppressed or Removed Features](https://github.com/jpsonic/jpsonic/wiki/Suppressed-or-Removed-Features)
+
 
