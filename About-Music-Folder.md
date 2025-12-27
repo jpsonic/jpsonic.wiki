@@ -49,6 +49,27 @@ If real-world issues arise, new rules can be added explicitly.
 
 ---
 
+## WSL-Specific Prohibited Rules (Supplementary)
+
+At present, Jpsonic does not introduce additional path-level prohibited rules that are specific to WSL (Windows Subsystem for Linux).  
+Path validation follows the same rules as **Linux-Specific Prohibited Rules**.
+
+Windows-specific path forms (for example, UNC paths starting with `\\`) are already rejected by the existing validator.
+
+**Note:**
+
+When using Jpsonic on WSL, music folders are recommended to be placed under the Windows-mounted paths such as:
+
+- `/mnt/c/Users/<username>/Music`
+- `/mnt/c/Users/<username>/Music2`
+- `/mnt/c/Users/<username>/Music3`
+
+These locations provide better I/O performance and more predictable filesystem behavior compared to paths inside the WSL virtual filesystem (e.g. `/home`, `/var`).
+
+This is **not a prohibited rule**. Paths outside `/mnt` are technically valid, but users may experience slower scans or higher overhead depending on their environment.
+
+---
+
 ## Supplementary Rules (Design Intent)
 
 - Validation is performed **at registration time in the Controller**, not in the Service.
