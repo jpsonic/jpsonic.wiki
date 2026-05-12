@@ -51,37 +51,43 @@ The image tag matrix looks like this:
 </tr>
 <tr>
 <td>[1xx.x.x, latest]</td>
-<td>21-jre</td>
+<td>26-jre</td>
 <td class="s3" dir="ltr" rowspan="2">Alpine:amd64, arm64/v8</td>
 </tr>
 <tr>
 <td>ea</td>
-<td>21-jdk</td>
+<td>26-jdk</td>
 </tr>
 <tr>
 <td>[1xx.x.x, latest]-ubi9</td>
-<td>21-jre</td>
+<td>24-jre</td>
 <td class="s3" dir="ltr" rowspan="2">Red Hat 9: amd64</td>
 </tr>
 <tr>
 <td>ea-ubi9</td>
-<td>21-jdk</td>
+<td>24-jdk</td>
 </tr>
 <tr>
 <td>[1xx.x.x, latest]-jammy</td>
-<td>21-jre</td>
+<td>26-jre</td>
 <td class="s3" dir="ltr" rowspan="2">Ubuntu: amd64, arm64/v8</td>
 </tr>
 <tr>
 <td>ea-jammy</td>
-<td>21-jdk</td>
-</tr>
-<tr>
-<td>[1xx.x.x, latest]-jammy-v7</td>
-<td>17-jre</td>
-<td class="s3" dir="ltr" rowspan="2">Ubuntu: arm/v7</td>
-</tr>
+<td>26-jdk</td>
 </table>
+
+
+**⚠️ End of ARMv7 Support**
+
+Starting with **Version 115.0**, Jpsonic is officially raising its minimum requirement to **Java 21**. Consequently, support for Java 17 has reached its End-of-Life (EOL). This is an irreversible transition, necessitated by the major libraries in our ecosystem moving their baselines forward. To embrace the future of the Java ecosystem, we must move with it.
+
+Along with the sunsetting of Java 17, we are also discontinuing Docker support for **ARMv7**. To put it simply: the ARMv7 architecture is now too legacy to reliably handle the demands of Java 21.
+
+####⚠️ The **UBI9** image continues to use **Java 24**.  
+
+At the time of v115.0.0 release, Java 25 or higher is not yet available for UBI9-based images. In addition, newer UBI-based images target more recent CPU instruction sets, which are not commonly supported on personal NAS-class hardware. (UBI10 uses glibc built for x86-64-v3, which is not supported on common NAS devices.) This decision prioritizes runtime compatibility and deployment stability over strict version uniformity. Once Java 26 becomes available for UBI9 without additional hardware constraints, the UBI image can be upgraded accordingly.
+
 
 ___
 
