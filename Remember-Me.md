@@ -73,15 +73,15 @@ The Jpsonic configuration screen is designed to let you stack your defenses from
 
 #### Key Management: Jpsonic vs. Legacy Airsonic
 
-Unlike the legacy Airsonic, Jpsonic has deprecated the use of environment variables or property files for defining the server key. We’ve moved to a **fully automated, DB-managed key lifecycle.** 
-
-Why? Because hardcoding secrets in environment variables is simply not **elegant**. It’s messy, prone to leaks, and doesn't scale with modern key rotation policies. 
+Unlike the legacy Airsonic, Jpsonic has deprecated the use of environment variables or property files for defining the server key. We’ve moved to a **fully automated, DB-managed key lifecycle.** Why? Because hardcoding secrets in environment variables is simply not **elegant**. It’s messy, prone to leaks, and doesn't scale with modern key rotation policies. 
 
 Some might argue: *"But what if someone steals my DB? Then they have the key!"* To that, we say: if an attacker has already breached your system to the point where they are dumping your database, your "Remember Me" key is honestly the least of your worries. You've got much bigger fires to put out. 
 
-#### Behavioral Logic During Key Rotation
+#### Behavioral Logic During Key Rotation(Incident Response)
 
-Rotating the key invalidates all "Remember Me" cookies on all devices immediately. However, this is **not** a "Force Logout" for active users.When a key is rotated, any existing "Auto-login" session is invalidated, but it is **seamlessly transitioned to a standard session**. This means the user remains logged in until they become idle for a specific time or the server is restarted. 
+Rotating the server authentication key immediately invalidates all cookies stored on all devices. However, this is **not** a function to "force logout" users immediately. While the "Auto-login" session is invalidated, the system **transitions the user to a standard session** at that point. This standard session remains valid until the user exceeds the idle timeout or the server is restarted. 
+
+Even after clicking the rotation button, you will not be logged out immediately. This allows you to verify the behavior and system status as an administrator without losing access. For absolute session termination across the entire server, a key rotation followed by a server restart is the definitive procedure.
 
 ---
 
