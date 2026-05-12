@@ -37,7 +37,7 @@ The Jpsonic configuration screen is designed to let you stack your defenses from
    - Choose your strategy for managing the "Master Key" of authentication.
      - **RESTART**: **The Airsonic Default**. A "One-Time-Only" style where the key is discarded every time the server starts.
      - **FIXED**: Equivalent to **Airsonic's property/env specification**. The key remains static.
-     - **PERIOD ★NEW**: **The Jpsonic Evolution**. The modern solution that prevents "Logout on Restart" while automatically refreshing security in the background.
+     - ★**PERIOD**: **The Jpsonic Evolution**. The modern solution that prevents "Logout on Restart" while automatically refreshing security in the background.
 
 3. **Rotation Period** (Available in "PERIOD" mode)
    - Defines how often the key is refreshed. The system performs a "Midnight Pulse" check at 0:00 AM daily, so the admin never has to rotate keys manually.
@@ -45,7 +45,7 @@ The Jpsonic configuration screen is designed to let you stack your defenses from
 4. **Token Validity Period**
    - The expiration date of the "Pass" issued to the user's browser. If you use "Sliding Expiration," a 1-month setting is usually plenty.
 
-5. **Sliding Expiration ★The Game Changer**
+5. ★**Sliding Expiration**
    - When enabled, the expiration timer resets every time the user accesses the server. This allows for an ideal lifecycle: **Active users stay logged in semi-permanently, while abandoned devices are automatically locked out.**
 
 6. **Rotate Server Key Now**
