@@ -70,11 +70,18 @@ The Jpsonic configuration screen is designed to let you stack your defenses from
 ---
 
 ### 📝 A Technical Note on Implementation
+
+#### Key Management: Jpsonic vs. Legacy Airsonic
+
 Unlike the legacy Airsonic, Jpsonic has deprecated the use of environment variables or property files for defining the server key. We’ve moved to a **fully automated, DB-managed key lifecycle.** 
 
 Why? Because hardcoding secrets in environment variables is simply not **elegant**. It’s messy, prone to leaks, and doesn't scale with modern key rotation policies. 
 
 Some might argue: *"But what if someone steals my DB? Then they have the key!"* To that, we say: if an attacker has already breached your system to the point where they are dumping your database, your "Remember Me" key is honestly the least of your worries. You've got much bigger fires to put out. 
+
+#### Behavioral Logic During Key Rotation
+
+Rotating the key invalidates all "Remember Me" cookies on all devices immediately. However, this is **not** a "Force Logout" for active users.When a key is rotated, any existing "Auto-login" session is invalidated, but it is **seamlessly transitioned to a standard session**. This means the user remains logged in until they become idle for a specific time or the server is restarted. 
 
 ---
 
