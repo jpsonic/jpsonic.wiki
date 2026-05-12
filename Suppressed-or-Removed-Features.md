@@ -13,33 +13,29 @@ You can check which features are currently suppressed by going to `Settings > Ge
 
 The following may be revised in a later version or may remain as is.
 
-Features suppressed | Reason | Remarks
--- | -- | --
-Use Remember Me authentication | I haven't reviewed it in detail, but it seems like the encryption isn't strong enough. | The first thing to do is to fix the password related functionality. Let's improve their quality first. Remember Me is more of a last thing to do.
-Use Internet TV/Radio | Its functionality remains very low because few people maintain it. | You have to stop and think about whether that really has　anything to do with Selfhosted. If  only an implementation relays external streaming, it may only technically introduce drawbacks and risks. (Podcasts are downloads, not relays. You can even run a security scan before playing. Technically it's a different kind of structure) No active removal, and improvements are desired but are of very low priority. 
-Use Jsonp | Considered undesirable in modern times for security reasons | Since it is one of the definitions of Subsonic API, it will not be actively deleted.
+Features suppressed | Reason
+-- | --
+Use Internet TV/Radio | Internet TV/Radio functionality is currently at a low priority. A simple streaming relay offers more security risks than self-hosted value—unlike Podcasts, which are verifiable downloads. We aren't removing it. 
+Use Jsonp | A security liability. We won't remove it yet to maintain Subsonic API compatibility, but consider it deprecated by design.
 
 Anything marked as "Deprecated" will likely be removed in the near future.
 
-Features suppressed | Reason | Remarks
--- | -- | --
-Use Search Index Details | It is not a function of the media server. That would be a debug feature | Please use Lucene Luke
-Use Information about database tables | It is not a function of the media server. That would be a debug feature | Please use some SQL tool
-Use Chromecast | Because a very low quality Javascript called [cast_sender.js](https://issuetracker.google.com/issues/36189708) is used. | I'm not negative about Chromecast. However, I think that handling it on the browser is not efficient. Please use UPnP Apps that support Chromecast, such as BubbleUPnP. It will have more powerful browsing/searching and Cast integration.
-Use Party Mode | The functionality is unclear, especially for first-time users. The implementation is also complicated. | This is to suppress some functions to avoid malfunctions. In my personal opinion, it would be better to find a better way to avoid malfunctions or to keep the functionality more general. It's too complicated and can be a blocker to web page maintenance.
+Features suppressed | Reason
+-- | --
+Use Search Index Details | Please use Lucene Luke. It is not a function of the media server. That would be a debug feature.
+Use Information about database tables | Please use some SQL tool. It is not a function of the media server. That would be a debug feature.
+Use Chromecast | Leverage the UPnP Ecosystem. We aren't against Chromecast! But browser-side implementation relies on the outdated cast_sender.js.Instead, we recommend using powerful, Chromecast-ready UPnP apps like BubbleUPnP. Since Jpsonic focuses heavily on its UPnP implementation, these apps provide much more robust browsing, searching, and casting integration than any browser can offer.
+Use Party Mode | Instead of maintaining this complexity to prevent "accidental user actions," we believe a clean, straightforward redesign of the Web Player is the more efficient path forward.
 
 
 ## Features removed
 
-These are clearly features that have had some or all of the code removed. Note that some features were removed because they were more in need of a better alternative than completely abandoned.
-
-Some users may be disappointed to see Sonos and Jukebox removed. Technically, I should be able to create something practical all by myself. However, those are not core features. Core processes such as Browsing, Search, and Scan are more important. On the other hand, there are fewer people who can maintain them. Please understand that there will be some degree of priority.
-
-Technically, features such as these bonus features and lyrics information are loosely related to the design of the core functionality. It is even possible to create a Wrapper Server if a good quality Subsonic server exists. It doesn't even need to be implemented in Java. In other words, the idea is not to make the main body bloated with everything, but it is also possible to separate it. If there are developers who seriously think about this kind of thing, collaboration is possible. Do you think you can create related microservices using Docker? 
-
+ - These are clearly features that have had some or all of the code removed. Note that some features were removed because they were more in need of a better alternative than completely abandoned. In fact, Jpsonic's product architecture consistently remains among the most cutting-edge in its class. We don't just cling to the past; we clear the path for what's next.
+ - This does not necessarily mean permanent abandonment. If a genuine need arises in the future, these features may be reimplemented. Everything is governed by a strict hierarchy of task priorities to ensure we are always building what matters most.
 
 Version | Features removed | Reason | Remarks
 -- | -- | -- | --
+v115.0.0 | Remember Me | Replaced by a new, modernized implementation designed for "out-of-the-box" security and reliability. The legacy implementation was completely swapped for the new architecture. | [Document](https://github.com/jpsonic/jpsonic/wiki/Remember-Me)
 v114.2.0 | Publish server log to general users | Currently, users with general privileges cannot view logs unless the settings are changed. This switch will be removed and changed to only visible to admins. In the first place, it is not a very common design for Apps to have a view that allows you to view server logs. | The concept of relying on constantly emitted logs to know what the server is doing is very bad design. Normally, the file log view itself is not necessary. Output to file logs would also need to be minimal.
 v114.2.0 | Publish network usage status to general users | As with logs, this would also be sufficient if available to the Admin. We must balance your desire to know what files other users are accessing with your desire not to be informed. |  
 v114.2.0 | NowPlaying(Web page) | The features to notify other users of the song being played on the right side of the screen will be removed. (Information on the song being played by other users, not information on the song being played by you) There would be no need for the functionality. It also contained many inappropriate implementations. | Subsonic has a chat feature. The idea is to find out what songs other people are listening to and talk to them via chat. This is often seen on music-related SNS. It's probably not worth the server resources to achieve this on a personal server.
