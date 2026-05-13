@@ -33,6 +33,15 @@ mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Ptomcat-embed -Preleas
 mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Pjetty-embed -Prelease24
 ```
 
+**For Java 25+:**
+```bash
+# Tomcat 11 Embedded
+mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Ptomcat-embed -Prelease25
+
+# Jetty 12 Embedded
+mvn clean package -Dmaven.test.skip=true -Dpmd.skip=true -Pjetty-embed -Prelease25
+```
+
 **For Java 26+:**
 ```bash
 # Tomcat 11 Embedded
