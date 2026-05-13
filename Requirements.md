@@ -23,7 +23,7 @@ Jpsonic is designed to remain lightweight, with requirements comparable to legac
 **2. Application Server (Servlet Container)**
 Requires a Java environment (as above) and a container supporting **Servlet 6.1**. Verified environments include:
 *   **Apache Tomcat**: 11.0.x
-*   **Jetty**: 12.0.x / 12.1.x
+*   **Jetty**: 12.1.x
 
 **3. Docker**
 *   No manual configuration of Java, Application Servers, or FFmpeg is required; the latest versions are always bundled in the image.
