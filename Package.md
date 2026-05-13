@@ -113,7 +113,7 @@ Our release cycle prioritize the overall health and stability of the product:
 
 ### Docker Image Security
 
-We actively monitor our images using tools such as **Docker Scout** and **Snyk**. While internal configurations are not fully public, users can perform similar high-level verifications using tools like Docker Desktop.
+We actively monitor our images using tools such as **Docker Scout** and **Snyk**. Users can perform similar high-level verifications using tools like Docker Desktop.
 
 #### Vulnerability & Freshness Management
 *   **Zero Vulnerability Goal**: As of version 114.1.0, Jpsonic's Alpine-based image achieved **zero vulnerabilities**. While we cannot guarantee this state at all times, we are committed to maintaining this high standard of image quality.
