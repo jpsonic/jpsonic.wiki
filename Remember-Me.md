@@ -79,7 +79,7 @@ Some might argue: *"But what if someone steals my DB? Then they have the key!"* 
 
 #### Behavioral Logic During Key Rotation(Incident Response)
 
-Rotating the server authentication key immediately invalidates all cookies stored on all devices. However, this is **not** a function to "force logout" users immediately. While the "Auto-login" session is invalidated, the system **transitions the user to a standard session** at that point. This standard session remains valid until the user exceeds the idle timeout or the server is restarted. 
+Rotating the server authentication key immediately invalidates all cookies stored on all devices. However, this is **not** a function to "force logout" users immediately. While the "Auto-login" session is invalidated, the system **transitions the user to a standard session** at that point. This standard session remains valid until one of the following occurs: the user logs out, the idle timeout is exceeded, or the server is restarted.
 
 Even after clicking the rotation button, you will not be logged out immediately. This allows you to verify the behavior and system status as an administrator without losing access. For absolute session termination across the entire server, a key rotation followed by a server restart is the definitive procedure.
 
