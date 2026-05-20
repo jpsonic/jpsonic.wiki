@@ -8,6 +8,7 @@ This section provides instructions for users who wish to build Jpsonic from sour
 Standard compilation is performed using Git and Maven. The process is identical to building any standard Java WAR file:
 
 ```bash
+git checkout v115.0.0
 mvn clean package
 ```
 
