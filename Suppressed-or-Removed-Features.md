@@ -15,8 +15,8 @@ The following may be revised in a later version or may remain as is.
 
 Features suppressed | Reason
 -- | --
-Use Internet TV/Radio | Internet TV/Radio functionality is currently at a low priority. A simple streaming relay offers more security risks than self-hosted value—unlike Podcasts, which are verifiable downloads. We aren't removing it. 
-Use Jsonp | A security liability. We won't remove it yet to maintain Subsonic API compatibility, but consider it deprecated by design.
+Use Internet TV/Radio | Internet TV/Radio functionality is currently at a low priority. A simple streaming relay offers more security risks than self-hosted value—unlike Podcasts, which are verifiable downloads.
+Use Jsonp | A security liability. We won't remove it yet to maintain Subsonic API compatibility, but consider it deprecated by design. We aren't removing it. 
 
 Anything marked as "Deprecated" will likely be removed in the near future.
 
