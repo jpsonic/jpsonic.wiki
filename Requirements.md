@@ -27,7 +27,7 @@ Requires a Java environment (as above) and a container supporting **Servlet 6.1*
 
 **3. Docker**
 *   No manual configuration of Java, Application Servers, or FFmpeg is required; the latest versions are always bundled in the image.
-*   A [production.synology.yml](https://githubusercontent.com) is provided. While optimized for Synology NAS, it is also compatible with standard Linux environments.
+*   A [production.synology.yml](https://raw.githubusercontent.com/tesshucom/jpsonic/master/install/docker/production.synology.yml) is provided. While optimized for Synology NAS, it is also compatible with standard Linux environments.
 
 #### Important Notes
 
