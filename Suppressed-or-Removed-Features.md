@@ -22,8 +22,7 @@ Anything marked as "Deprecated" will likely be removed in the near future.
 
 Features suppressed | Reason
 -- | --
-Use Search Index Details | Please use Lucene Luke. It is not a function of the media server. That would be a debug feature.
-Use Information about database tables | Please use some SQL tool. It is not a function of the media server. That would be a debug feature.
+Use Database Settings | Database Settings will be suppressed starting with v115.1.4. Support for switching database systems is planned to be discontinued in the future. However, this functionality will remain available for the time being to allow existing users sufficient time to prepare for the transition. This change is part of a longer-term effort to simplify the persistence infrastructure and reduce maintenance overhead.
 Use Chromecast | Leverage the UPnP Ecosystem. We aren't against Chromecast! But browser-side implementation relies on the outdated cast_sender.js.Instead, we recommend using powerful, Chromecast-ready UPnP apps like BubbleUPnP. Since Jpsonic focuses heavily on its UPnP implementation, these apps provide much more robust browsing, searching, and casting integration than any browser can offer.
 Use Party Mode | Instead of maintaining this complexity to prevent "accidental user actions," we believe a clean, straightforward redesign of the Web Player is the more efficient path forward.
 
@@ -35,6 +34,8 @@ Use Party Mode | Instead of maintaining this complexity to prevent "accidental u
 
 Version | Features removed | Reason | Remarks
 -- | -- | -- | --
+v115.1.4 | Use Search Index Details | It is not a function of the media server. That would be a debug feature. | Please use Lucene Luke. 
+v115.1.4 | Use Information about database tables | It is not a function of the media server. That would be a debug feature. | Please use some SQL tool. 
 v115.0.0 | Remember Me | Replaced by a new, modernized implementation designed for "out-of-the-box" security and reliability. The legacy implementation was completely swapped for the new architecture. | [Document](https://github.com/jpsonic/jpsonic/wiki/Remember-Me)
 v114.2.0 | Publish server log to general users | Currently, users with general privileges cannot view logs unless the settings are changed. This switch will be removed and changed to only visible to admins. In the first place, it is not a very common design for Apps to have a view that allows you to view server logs. | The concept of relying on constantly emitted logs to know what the server is doing is very bad design. Normally, the file log view itself is not necessary. Output to file logs would also need to be minimal.
 v114.2.0 | Publish network usage status to general users | As with logs, this would also be sufficient if available to the Admin. We must balance your desire to know what files other users are accessing with your desire not to be informed. |  
