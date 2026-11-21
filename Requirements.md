@@ -51,13 +51,25 @@ java -Xms512m -Xmx512m -XX:MaxGCPauseMillis=500 -jar jpsonic.war
 
 ### Garbage Collector Selection
 
-By default, the JVM automatically selects the most appropriate Garbage Collector (GC). For CPUs equivalent to or faster than the J4025, **G1 GC** is recommended and is typically selected by default in modern JVMs.
+## Java 27 and later
+
+No explicit garbage collector selection is required. G1 GC is selected by default on all platforms.
+
+```bash
+java -Xms512m -Xmx512m -XX:MaxGCPauseMillis=500 -jar jpsonic.war
+```
+
+## Java 26 and earlier
+
+The JVM automatically selects a garbage collector based on the available resources. For CPUs equivalent to or faster than the Intel Celeron J4025, G1 GC is recommended.
 
 ```bash
 java -Xms512m -Xmx512m -XX:+UseG1GC -XX:MaxGCPauseMillis=500 -jar jpsonic.war
 ```
 
-For lower-performance CPUs (below J4025), **Serial GC** may be more efficient. If you choose this, monitor the CPU load and processing times closely.
+## Java 26 and earlier on low-performance machines
+
+On low-performance CPUs (below the Intel Celeron J4025), Serial GC may be more efficient in some cases. If you choose Serial GC, carefully monitor CPU utilization and processing times.
 
 ```bash
 java -Xms512m -Xmx512m -XX:+UseSerialGC -XX:MaxGCPauseMillis=500 -jar jpsonic.war
