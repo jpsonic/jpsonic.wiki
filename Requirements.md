@@ -18,7 +18,7 @@ Jpsonic is designed to remain lightweight, with requirements comparable to legac
 
 **1. Standalone**
 *   **OS**: Any operating system capable of running Java.
-*   **Java**: Java 21 or later (Compatibility confirmed up to Java 26).
+*   **Java**: Java 21 or later (Compatibility confirmed up to Java 27).
 
 **2. Application Server (Servlet Container)**
 Requires a Java environment (as above) and a container supporting **Servlet 6.1**. Verified environments include:
