@@ -37,7 +37,6 @@ Distribution | 😍Thanks!😂 | Links
 -- | -- | --
 TrueNAS | ryoh | [zenn.dev](https://zenn.dev/ryoh/articles/6bf3a6add0f024)
 CentOS7 | centossrv.com | [centossrv.com](https://centossrv.com/jpsonic.shtml)
-CentOS8 | cameserver.com | [cameserver.com](https://www.cameserver.com/centos/jpsonic%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab/)
 CentOS8 | @qyen | [qiita.com](https://qiita.com/qyen/items/bc53bd7e7597f8caa343)
 AlmaLinux8,AlmaLinux9 | centossrv.com | [centossrv.com](https://centossrv.com/almalinux/jpsonic.shtml)
 
